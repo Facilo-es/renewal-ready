@@ -1,5 +1,7 @@
 # Renewal Ready – UK Subscription Rules for WooCommerce
 
+**More info:** https://facilo.es/proyectos/renewal-ready/
+
 **What it is:** a free WordPress plugin that adds the UK's new subscription rules, in force from 1 January 2027, to your WooCommerce shop: renewal reminders, a clear "I agree to pay" checkout and an online "End subscription" button.
 
 **Who it's for:** WooCommerce shops that sell subscriptions to UK customers and already use WP Swings Subscriptions, YITH WooCommerce Subscription (free) or, in beta, WooCommerce Subscriptions.
