@@ -85,10 +85,10 @@ class Renewal_Ready_Readiness {
 	 * @return array
 	 */
 	private static function source() {
-		$t   = __( 'Subscription plugin found', 'renewal-ready' );
+		$t   = __( 'Subscription plugin found', 'facilo-renewal-ready' );
 		$src = Renewal_Ready_Sources::active();
 		if ( ! $src ) {
-			return self::item( 'source', 'bad', $t, __( 'Install WP Swings Subscriptions or YITH WooCommerce Subscription. Renewal Ready works with their subscriptions.', 'renewal-ready' ), '', __( 'Find a plugin', 'renewal-ready' ), admin_url( 'plugin-install.php?s=woocommerce+subscriptions&tab=search&type=term' ) );
+			return self::item( 'source', 'bad', $t, __( 'Install WP Swings Subscriptions or YITH WooCommerce Subscription. Renewal Ready works with their subscriptions.', 'facilo-renewal-ready' ), '', __( 'Find a plugin', 'facilo-renewal-ready' ), admin_url( 'plugin-install.php?s=woocommerce+subscriptions&tab=search&type=term' ) );
 		}
 		return self::item( 'source', 'ok', $t, $src->label() );
 	}
@@ -99,11 +99,11 @@ class Renewal_Ready_Readiness {
 	 * @return array
 	 */
 	private static function live() {
-		$t = __( 'Live mode', 'renewal-ready' );
+		$t = __( 'Live mode', 'facilo-renewal-ready' );
 		if ( Renewal_Ready_Plugin::is_live() ) {
-			return self::item( 'live', 'ok', $t, __( 'Reminders and confirmations go to your customers.', 'renewal-ready' ) );
+			return self::item( 'live', 'ok', $t, __( 'Reminders and confirmations go to your customers.', 'facilo-renewal-ready' ) );
 		}
-		return self::item( 'live', 'warn', $t, __( 'You\'re in Preview mode. Customers get nothing yet.', 'renewal-ready' ), 'golive', __( 'Go live', 'renewal-ready' ) );
+		return self::item( 'live', 'warn', $t, __( 'You\'re in Preview mode. Customers get nothing yet.', 'facilo-renewal-ready' ), 'golive', __( 'Go live', 'facilo-renewal-ready' ) );
 	}
 
 	/**
@@ -112,16 +112,16 @@ class Renewal_Ready_Readiness {
 	 * @return array
 	 */
 	private static function box() {
-		$t = __( 'Key information box on checkout', 'renewal-ready' );
+		$t = __( 'Key information box on checkout', 'facilo-renewal-ready' );
 		switch ( Renewal_Ready_Checkout_Blocks::placement() ) {
 			case 'yes':
-				return self::item( 'box', 'ok', $t, __( 'Found on your block checkout, above the button.', 'renewal-ready' ) );
+				return self::item( 'box', 'ok', $t, __( 'Found on your block checkout, above the button.', 'facilo-renewal-ready' ) );
 			case 'classic':
-				return self::item( 'box', 'ok', $t, __( 'Shown on your checkout, above the button.', 'renewal-ready' ) );
+				return self::item( 'box', 'ok', $t, __( 'Shown on your checkout, above the button.', 'facilo-renewal-ready' ) );
 			case 'forced':
-				return self::item( 'box', 'warn', $t, __( 'Your block checkout shows it, but not in the best place. Put it just above the button.', 'renewal-ready' ), 'place_box', __( 'Place it', 'renewal-ready' ) );
+				return self::item( 'box', 'warn', $t, __( 'Your block checkout shows it, but not in the best place. Put it just above the button.', 'facilo-renewal-ready' ), 'place_box', __( 'Place it', 'facilo-renewal-ready' ) );
 		}
-		return self::item( 'box', 'bad', $t, __( 'We couldn\'t find your checkout page. Set one in WooCommerce › Settings › Advanced.', 'renewal-ready' ), '', __( 'Open settings', 'renewal-ready' ), admin_url( 'admin.php?page=wc-settings&tab=advanced' ) );
+		return self::item( 'box', 'bad', $t, __( 'We couldn\'t find your checkout page. Set one in WooCommerce › Settings › Advanced.', 'facilo-renewal-ready' ), '', __( 'Open settings', 'facilo-renewal-ready' ), admin_url( 'admin.php?page=wc-settings&tab=advanced' ) );
 	}
 
 	/**
@@ -130,14 +130,14 @@ class Renewal_Ready_Readiness {
 	 * @return array
 	 */
 	private static function tick() {
-		$t = __( 'Payment tick at checkout', 'renewal-ready' );
+		$t = __( 'Payment tick at checkout', 'facilo-renewal-ready' );
 		if ( Renewal_Ready_Checkout::tick_on() ) {
 			$d = 'yes' === Renewal_Ready_Plugin::get( 'button_label' )
-				? __( 'On, with "Subscribe and pay" on the button.', 'renewal-ready' )
-				: __( 'On.', 'renewal-ready' );
+				? __( 'On, with "Subscribe and pay" on the button.', 'facilo-renewal-ready' )
+				: __( 'On.', 'facilo-renewal-ready' );
 			return self::item( 'tick', 'ok', $t, $d );
 		}
-		return self::item( 'tick', 'bad', $t, __( 'Off. Without it, customers may not be bound to pay.', 'renewal-ready' ), 'tick_on', __( 'Turn it on', 'renewal-ready' ) );
+		return self::item( 'tick', 'bad', $t, __( 'Off. Without it, customers may not be bound to pay.', 'facilo-renewal-ready' ), 'tick_on', __( 'Turn it on', 'facilo-renewal-ready' ) );
 	}
 
 	/**
@@ -146,10 +146,10 @@ class Renewal_Ready_Readiness {
 	 * @return array
 	 */
 	private static function exit_page() {
-		$t   = __( 'Exit page published and linked', 'renewal-ready' );
+		$t   = __( 'Exit page published and linked', 'facilo-renewal-ready' );
 		$url = Renewal_Ready_Plugin::exit_url();
 		if ( '' === $url ) {
-			return self::item( 'exit', 'bad', $t, __( 'Create your "How to end your subscription" page. We link it from every notice and from the checkout box.', 'renewal-ready' ), 'create_page', __( 'Create page', 'renewal-ready' ) );
+			return self::item( 'exit', 'bad', $t, __( 'Create your "How to end your subscription" page. We link it from every notice and from the checkout box.', 'facilo-renewal-ready' ), 'create_page', __( 'Create page', 'facilo-renewal-ready' ) );
 		}
 		return self::item( 'exit', 'ok', $t, get_the_title( (int) Renewal_Ready_Plugin::get( 'exit_page' ) ), '', '', '' );
 	}
@@ -160,13 +160,13 @@ class Renewal_Ready_Readiness {
 	 * @return array
 	 */
 	private static function window() {
-		$t   = __( 'Reminder window', 'renewal-ready' );
+		$t   = __( 'Reminder window', 'facilo-renewal-ready' );
 		$tim = Renewal_Ready_Plugin::timing();
 		if ( '' !== Renewal_Ready_Plugin::validate_timing( $tim ) ) {
-			return self::item( 'window', 'bad', $t, __( 'Set a window of 1 to 60 days, with the first day before the last.', 'renewal-ready' ), '', __( 'Open settings', 'renewal-ready' ), Renewal_Ready_Admin::url( 'settings' ) );
+			return self::item( 'window', 'bad', $t, __( 'Set a window of 1 to 60 days, with the first day before the last.', 'facilo-renewal-ready' ), '', __( 'Open settings', 'facilo-renewal-ready' ), Renewal_Ready_Admin::url( 'settings' ) );
 		}
 		/* translators: 1: days, 2: days. */
-		return self::item( 'window', 'ok', $t, sprintf( __( '%1$d to %2$d days before the last day to end it.', 'renewal-ready' ), $tim['window_max'], $tim['window_min'] ) );
+		return self::item( 'window', 'ok', $t, sprintf( __( '%1$d to %2$d days before the last day to end it.', 'facilo-renewal-ready' ), $tim['window_max'], $tim['window_min'] ) );
 	}
 
 	/**
@@ -175,17 +175,17 @@ class Renewal_Ready_Readiness {
 	 * @return array
 	 */
 	private static function daily() {
-		$t    = __( 'Daily run', 'renewal-ready' );
+		$t    = __( 'Daily run', 'facilo-renewal-ready' );
 		$last = (int) Renewal_Ready_Plugin::state( 'last_run', 0 );
 		if ( $last && $last > time() - 26 * HOUR_IN_SECONDS ) {
 			/* translators: %s: time ago. */
-			return self::item( 'daily', 'ok', $t, sprintf( __( 'Last run %s ago.', 'renewal-ready' ), human_time_diff( $last ) ) );
+			return self::item( 'daily', 'ok', $t, sprintf( __( 'Last run %s ago.', 'facilo-renewal-ready' ), human_time_diff( $last ) ) );
 		}
 		$d = $last
 			/* translators: %s: time ago. */
-			? sprintf( __( 'Last run %s ago. Check that WP-Cron or Action Scheduler is running.', 'renewal-ready' ), human_time_diff( $last ) )
-			: __( 'It hasn\'t run yet. It runs every day at 08:00, or you can run it now.', 'renewal-ready' );
-		return self::item( 'daily', $last ? 'bad' : 'warn', $t, $d, 'run_now', __( 'Run now', 'renewal-ready' ) );
+			? sprintf( __( 'Last run %s ago. Check that WP-Cron or Action Scheduler is running.', 'facilo-renewal-ready' ), human_time_diff( $last ) )
+			: __( 'It hasn\'t run yet. It runs every day at 08:00, or you can run it now.', 'facilo-renewal-ready' );
+		return self::item( 'daily', $last ? 'bad' : 'warn', $t, $d, 'run_now', __( 'Run now', 'facilo-renewal-ready' ) );
 	}
 
 	/**
@@ -194,11 +194,11 @@ class Renewal_Ready_Readiness {
 	 * @return array
 	 */
 	private static function test() {
-		$t = __( 'Email test sent', 'renewal-ready' );
+		$t = __( 'Email test sent', 'facilo-renewal-ready' );
 		if ( Renewal_Ready_Plugin::state( 'test_sent' ) ) {
-			return self::item( 'test', 'ok', $t, __( 'You\'ve seen what customers get.', 'renewal-ready' ) );
+			return self::item( 'test', 'ok', $t, __( 'You\'ve seen what customers get.', 'facilo-renewal-ready' ) );
 		}
-		return self::item( 'test', 'warn', $t, __( 'Send yourself one of each notice to see what customers get.', 'renewal-ready' ), 'test_all', __( 'Send me a test', 'renewal-ready' ) );
+		return self::item( 'test', 'warn', $t, __( 'Send yourself one of each notice to see what customers get.', 'facilo-renewal-ready' ), 'test_all', __( 'Send me a test', 'facilo-renewal-ready' ) );
 	}
 
 	/**
@@ -207,12 +207,12 @@ class Renewal_Ready_Readiness {
 	 * @return array
 	 */
 	private static function contact() {
-		$t = __( 'Contact email', 'renewal-ready' );
+		$t = __( 'Contact email', 'facilo-renewal-ready' );
 		if ( '' !== (string) Renewal_Ready_Plugin::get( 'contact_email' ) ) {
 			return self::item( 'contact', 'ok', $t, Renewal_Ready_Plugin::contact_email() );
 		}
 		/* translators: %s: email address. */
-		return self::item( 'contact', 'warn', $t, sprintf( __( 'Not set, so customers see %s. Set the address that answers subscription questions.', 'renewal-ready' ), Renewal_Ready_Plugin::contact_email() ), '', __( 'Open settings', 'renewal-ready' ), Renewal_Ready_Admin::url( 'settings' ) );
+		return self::item( 'contact', 'warn', $t, sprintf( __( 'Not set, so customers see %s. Set the address that answers subscription questions.', 'facilo-renewal-ready' ), Renewal_Ready_Plugin::contact_email() ), '', __( 'Open settings', 'facilo-renewal-ready' ), Renewal_Ready_Admin::url( 'settings' ) );
 	}
 
 	/**
@@ -221,12 +221,12 @@ class Renewal_Ready_Readiness {
 	 * @return array
 	 */
 	private static function terms() {
-		$t  = __( 'Terms page', 'renewal-ready' );
+		$t  = __( 'Terms page', 'facilo-renewal-ready' );
 		$id = function_exists( 'wc_terms_and_conditions_page_id' ) ? (int) wc_terms_and_conditions_page_id() : 0;
 		if ( $id && 'publish' === get_post_status( $id ) ) {
 			return self::item( 'terms', 'ok', $t, get_the_title( $id ) );
 		}
-		return self::item( 'terms', 'warn', $t, __( 'Set your terms and conditions page in WooCommerce, so the checkout box can link to it.', 'renewal-ready' ), '', __( 'Open settings', 'renewal-ready' ), admin_url( 'admin.php?page=wc-settings&tab=advanced' ) );
+		return self::item( 'terms', 'warn', $t, __( 'Set your terms and conditions page in WooCommerce, so the checkout box can link to it.', 'facilo-renewal-ready' ), '', __( 'Open settings', 'facilo-renewal-ready' ), admin_url( 'admin.php?page=wc-settings&tab=advanced' ) );
 	}
 
 	/**
@@ -254,7 +254,7 @@ class Renewal_Ready_Readiness {
 			$t = Renewal_Ready_Terms::for_product( wc_get_product( $pid ) );
 			if ( is_array( $t ) && (int) $t['trial_days'] > 0 && (int) $t['trial_days'] < $max ) {
 				/* translators: 1: product name, 2: trial days. */
-				$names[] = sprintf( __( '%1$s (%2$d-day trial)', 'renewal-ready' ), $t['name'], (int) $t['trial_days'] );
+				$names[] = sprintf( __( '%1$s (%2$d-day trial)', 'facilo-renewal-ready' ), $t['name'], (int) $t['trial_days'] );
 			}
 		}
 		return array_unique( $names );
@@ -266,13 +266,13 @@ class Renewal_Ready_Readiness {
 	 * @return array
 	 */
 	private static function trials() {
-		$t     = __( 'Trials shorter than your reminder window', 'renewal-ready' );
+		$t     = __( 'Trials shorter than your reminder window', 'facilo-renewal-ready' );
 		$names = self::short_trials();
 		if ( ! $names ) {
-			return self::item( 'trials', 'ok', $t, __( 'None.', 'renewal-ready' ) );
+			return self::item( 'trials', 'ok', $t, __( 'None.', 'facilo-renewal-ready' ) );
 		}
 		/* translators: %s: product list. */
-		return self::item( 'trials', 'warn', $t, sprintf( __( '%s. The reminder will go out late for these. Lengthen the trial or shorten the window.', 'renewal-ready' ), implode( ', ', $names ) ), '', __( 'Open settings', 'renewal-ready' ), Renewal_Ready_Admin::url( 'settings' ) );
+		return self::item( 'trials', 'warn', $t, sprintf( __( '%s. The reminder will go out late for these. Lengthen the trial or shorten the window.', 'facilo-renewal-ready' ), implode( ', ', $names ) ), '', __( 'Open settings', 'facilo-renewal-ready' ), Renewal_Ready_Admin::url( 'settings' ) );
 	}
 
 	/**
@@ -281,13 +281,13 @@ class Renewal_Ready_Readiness {
 	 * @return array
 	 */
 	private static function late() {
-		$t    = __( 'Late notices, last 30 days', 'renewal-ready' );
+		$t    = __( 'Late notices, last 30 days', 'facilo-renewal-ready' );
 		$last = (int) Renewal_Ready_Plugin::state( 'last_late', 0 );
 		if ( $last && $last > time() - 30 * DAY_IN_SECONDS ) {
 			/* translators: %s: time ago. */
-			return self::item( 'late', 'warn', $t, sprintf( __( 'A reminder went out after its window %s ago. Check the daily run and your trial lengths.', 'renewal-ready' ), human_time_diff( $last ) ) );
+			return self::item( 'late', 'warn', $t, sprintf( __( 'A reminder went out after its window %s ago. Check the daily run and your trial lengths.', 'facilo-renewal-ready' ), human_time_diff( $last ) ) );
 		}
-		return self::item( 'late', 'ok', $t, __( 'None.', 'renewal-ready' ) );
+		return self::item( 'late', 'ok', $t, __( 'None.', 'facilo-renewal-ready' ) );
 	}
 
 	/**

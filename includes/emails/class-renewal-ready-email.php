@@ -122,10 +122,10 @@ abstract class Renewal_Ready_Email extends WC_Email {
 		$email = Renewal_Ready_Plugin::contact_email();
 		if ( '' !== $phone ) {
 			/* translators: 1: email address, 2: phone number. */
-			$or = sprintf( __( 'Or go to My Account › Subscriptions. Questions? Email %1$s or call %2$s.', 'renewal-ready' ), $email, $phone );
+			$or = sprintf( __( 'Or go to My Account › Subscriptions. Questions? Email %1$s or call %2$s.', 'facilo-renewal-ready' ), $email, $phone );
 		} else {
 			/* translators: %s: email address. */
-			$or = sprintf( __( 'Or go to My Account › Subscriptions. Questions? Email %s.', 'renewal-ready' ), $email );
+			$or = sprintf( __( 'Or go to My Account › Subscriptions. Questions? Email %s.', 'facilo-renewal-ready' ), $email );
 		}
 		$url  = class_exists( 'Renewal_Ready_Exit' ) && ! empty( $this->sub['id'] ) ? Renewal_Ready_Exit::url( (int) $this->sub['id'] ) : wc_get_page_permalink( 'myaccount' );
 		$args = array(

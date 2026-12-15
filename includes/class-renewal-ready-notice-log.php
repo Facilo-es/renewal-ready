@@ -227,28 +227,28 @@ class Renewal_Ready_Notice_Log {
 	private static function note_text( $type, array $sub, array $data, $mode, $ok ) {
 		if ( 'end' === $type ) {
 			/* translators: %s: end date. */
-			$what = sprintf( __( 'Renewal Ready: end confirmation (ends on %s)', 'renewal-ready' ), Renewal_Ready_Plugin::date_label( $data['end_date'] ) );
+			$what = sprintf( __( 'Renewal Ready: end confirmation (ends on %s)', 'facilo-renewal-ready' ), Renewal_Ready_Plugin::date_label( $data['end_date'] ) );
 		} else {
 			$what = sprintf(
 				/* translators: 1: reminder kind, 2: payment date, 3: amount. */
-				__( 'Renewal Ready: %1$s for the payment on %2$s (%3$s)', 'renewal-ready' ),
-				'additional' === $type ? __( 'early yearly reminder', 'renewal-ready' ) : __( 'renewal reminder', 'renewal-ready' ),
+				__( 'Renewal Ready: %1$s for the payment on %2$s (%3$s)', 'facilo-renewal-ready' ),
+				'additional' === $type ? __( 'early yearly reminder', 'facilo-renewal-ready' ) : __( 'renewal reminder', 'facilo-renewal-ready' ),
 				Renewal_Ready_Plugin::date_label( $data['payment_date'] ),
 				Renewal_Ready_Plugin::money_text( $data['amount'], $sub['currency'] )
 			);
 		}
 		if ( 'preview' === $mode ) {
-			$how = __( 'Preview mode: written here only, not emailed.', 'renewal-ready' );
+			$how = __( 'Preview mode: written here only, not emailed.', 'facilo-renewal-ready' );
 		} elseif ( 'off' === $mode ) {
-			$how = __( 'Not emailed: this email is turned off or the customer has no email address.', 'renewal-ready' );
+			$how = __( 'Not emailed: this email is turned off or the customer has no email address.', 'facilo-renewal-ready' );
 		} elseif ( $ok ) {
 			/* translators: %s: email address. */
-			$how = sprintf( __( 'Emailed to %s.', 'renewal-ready' ), $sub['email'] );
+			$how = sprintf( __( 'Emailed to %s.', 'facilo-renewal-ready' ), $sub['email'] );
 		} else {
 			/* translators: %s: email address. */
-			$how = sprintf( __( 'Sending to %s failed.', 'renewal-ready' ), $sub['email'] );
+			$how = sprintf( __( 'Sending to %s failed.', 'facilo-renewal-ready' ), $sub['email'] );
 		}
-		$late = ! empty( $data['late'] ) ? ' ' . __( 'Sent late: the reminder window had passed.', 'renewal-ready' ) : '';
+		$late = ! empty( $data['late'] ) ? ' ' . __( 'Sent late: the reminder window had passed.', 'facilo-renewal-ready' ) : '';
 		return $what . '. ' . $how . $late;
 	}
 }

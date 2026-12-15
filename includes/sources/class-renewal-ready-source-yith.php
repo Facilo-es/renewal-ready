@@ -30,7 +30,7 @@ class Renewal_Ready_Source_YITH extends Renewal_Ready_Source_Base {
 	 * @return string
 	 */
 	public function label() {
-		return __( 'YITH WooCommerce Subscription', 'renewal-ready' );
+		return __( 'YITH WooCommerce Subscription', 'facilo-renewal-ready' );
 	}
 
 	/**
@@ -237,7 +237,7 @@ class Renewal_Ready_Source_YITH extends Renewal_Ready_Source_Base {
 	public function end( $id, $who = 'customer' ) {
 		$r = $this->get( $id );
 		if ( ! $r || 'active' !== $r['status'] ) {
-			return new WP_Error( 'rr_not_active', __( 'This subscription is not active.', 'renewal-ready' ) );
+			return new WP_Error( 'rr_not_active', __( 'This subscription is not active.', 'facilo-renewal-ready' ) );
 		}
 		$end = $r['next_payment_date'] ? $r['next_payment_date'] : Renewal_Ready_Plugin::today();
 		$this->meta_set( $id, '_rr_end_at', $end );
@@ -256,7 +256,7 @@ class Renewal_Ready_Source_YITH extends Renewal_Ready_Source_Base {
 		$s = ywsbs_get_subscription( $id );
 		if ( $s ) {
 			/* translators: 1: subscription number, 2: note. */
-			$this->order_note( (int) $s->get( 'order_id' ), sprintf( __( 'Subscription #%1$d: %2$s', 'renewal-ready' ), $id, $text ) );
+			$this->order_note( (int) $s->get( 'order_id' ), sprintf( __( 'Subscription #%1$d: %2$s', 'facilo-renewal-ready' ), $id, $text ) );
 		}
 	}
 

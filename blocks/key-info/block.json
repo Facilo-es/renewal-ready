@@ -7,7 +7,7 @@
 	"category": "woocommerce",
 	"description": "Shows the subscription's key information and the payment tick above the place-order button.",
 	"parent": [ "woocommerce/checkout-fields-block" ],
-	"textdomain": "renewal-ready",
+	"textdomain": "facilo-renewal-ready",
 	"supports": { "html": false, "multiple": false, "reusable": false, "inserter": true },
 	"attributes": {
 		"lock": { "type": "object", "default": { "remove": true, "move": false } }

@@ -28,7 +28,7 @@ class Renewal_Ready_Source_WCS extends Renewal_Ready_Source_Base {
 	 * @return string
 	 */
 	public function label() {
-		return __( 'WooCommerce Subscriptions (beta)', 'renewal-ready' );
+		return __( 'WooCommerce Subscriptions (beta)', 'facilo-renewal-ready' );
 	}
 
 	/**
@@ -91,7 +91,7 @@ class Renewal_Ready_Source_WCS extends Renewal_Ready_Source_Base {
 	public function guard( $id ) {
 		$s = wcs_get_subscription( (int) $id );
 		if ( $s && $s->has_status( 'active' ) && '' !== (string) $s->get_meta( '_rr_end_at', true ) ) {
-			$s->update_status( 'cancelled', __( 'Renewal Ready: ended before renewal, as the customer asked.', 'renewal-ready' ) );
+			$s->update_status( 'cancelled', __( 'Renewal Ready: ended before renewal, as the customer asked.', 'facilo-renewal-ready' ) );
 		}
 	}
 
@@ -208,13 +208,13 @@ class Renewal_Ready_Source_WCS extends Renewal_Ready_Source_Base {
 	public function end( $id, $who = 'customer' ) {
 		$s = wcs_get_subscription( (int) $id );
 		if ( ! $s || ! $s->has_status( 'active' ) ) {
-			return new WP_Error( 'rr_not_active', __( 'This subscription is not active.', 'renewal-ready' ) );
+			return new WP_Error( 'rr_not_active', __( 'This subscription is not active.', 'facilo-renewal-ready' ) );
 		}
 		$this->meta_set( $id, '_rr_end_by', 'admin' === $who ? 'admin' : 'customer' );
 		$this->meta_set( $id, '_rr_end_at', $this->d( $s, 'next_payment' ) ? $this->d( $s, 'next_payment' ) : Renewal_Ready_Plugin::today() );
-		$note = __( 'Renewal Ready: the customer asked to end this subscription.', 'renewal-ready' );
+		$note = __( 'Renewal Ready: the customer asked to end this subscription.', 'facilo-renewal-ready' );
 		if ( 'admin' === $who ) {
-			$note = __( 'Renewal Ready: ended by the shop.', 'renewal-ready' );
+			$note = __( 'Renewal Ready: ended by the shop.', 'facilo-renewal-ready' );
 		}
 		$s->update_status( $s->can_be_updated_to( 'pending-cancel' ) ? 'pending-cancel' : 'cancelled', $note );
 		$s   = wcs_get_subscription( (int) $id );

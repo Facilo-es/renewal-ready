@@ -82,7 +82,7 @@ class Renewal_Ready_Checkout {
 			return '';
 		}
 		if ( count( $items ) > 1 ) {
-			return __( 'I understand these are subscriptions and I agree to pay the amounts shown above, each time they renew, until I end them.', 'renewal-ready' );
+			return __( 'I understand these are subscriptions and I agree to pay the amounts shown above, each time they renew, until I end them.', 'facilo-renewal-ready' );
 		}
 		return Renewal_Ready_Terms::tick_text( $items[0] );
 	}
@@ -100,7 +100,7 @@ class Renewal_Ready_Checkout {
 		if ( null === $total ) {
 			$total = WC()->cart ? (float) WC()->cart->get_total( 'edit' ) : 1.0;
 		}
-		return $total > 0 ? __( 'Subscribe and pay', 'renewal-ready' ) : __( 'Start subscription', 'renewal-ready' );
+		return $total > 0 ? __( 'Subscribe and pay', 'facilo-renewal-ready' ) : __( 'Start subscription', 'facilo-renewal-ready' );
 	}
 
 	/**
@@ -149,7 +149,7 @@ class Renewal_Ready_Checkout {
 			return '';
 		}
 		$icons = self::icons();
-		$html  = '<section class="rr-box" aria-labelledby="rr-key-info-h"><h2 id="rr-key-info-h">' . esc_html__( 'Subscription: key information', 'renewal-ready' ) . '</h2>';
+		$html  = '<section class="rr-box" aria-labelledby="rr-key-info-h"><h2 id="rr-key-info-h">' . esc_html__( 'Subscription: key information', 'facilo-renewal-ready' ) . '</h2>';
 		foreach ( self::groups( $items ) as $lines ) {
 			$html .= '<ul>';
 			foreach ( $lines as $i => $line ) {
@@ -222,15 +222,15 @@ class Renewal_Ready_Checkout {
 			return;
 		}
 		$when = wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), strtotime( $r['time'] ) );
-		echo '<div class="form-field form-field-wide rr-consent"><h3>' . esc_html__( 'Subscription agreement', 'renewal-ready' ) . '</h3><p>';
+		echo '<div class="form-field form-field-wide rr-consent"><h3>' . esc_html__( 'Subscription agreement', 'facilo-renewal-ready' ) . '</h3><p>';
 		if ( ! empty( $r['ticked'] ) ) {
 			/* translators: %s: date and time. */
-			echo esc_html( sprintf( __( 'Ticked by the customer on %s:', 'renewal-ready' ), $when ) ) . '<br><em>' . esc_html( $r['text'] ) . '</em>';
+			echo esc_html( sprintf( __( 'Ticked by the customer on %s:', 'facilo-renewal-ready' ), $when ) ) . '<br><em>' . esc_html( $r['text'] ) . '</em>';
 		} else {
 			/* translators: %s: date and time. */
-			echo esc_html( sprintf( __( 'Key information shown on %s (payment tick switched off).', 'renewal-ready' ), $when ) );
+			echo esc_html( sprintf( __( 'Key information shown on %s (payment tick switched off).', 'facilo-renewal-ready' ), $when ) );
 		}
-		echo '</p><details><summary>' . esc_html__( 'Key information shown', 'renewal-ready' ) . '</summary><ul>';
+		echo '</p><details><summary>' . esc_html__( 'Key information shown', 'facilo-renewal-ready' ) . '</summary><ul>';
 		foreach ( (array) $r['lines'] as $l ) {
 			echo '<li>' . esc_html( $l ) . '</li>';
 		}

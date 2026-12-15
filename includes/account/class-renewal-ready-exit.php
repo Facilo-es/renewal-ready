@@ -57,7 +57,7 @@ class Renewal_Ready_Exit {
 	 * @return string
 	 */
 	public static function title() {
-		return __( 'End subscription', 'renewal-ready' );
+		return __( 'End subscription', 'facilo-renewal-ready' );
 	}
 
 	/**
@@ -73,12 +73,12 @@ class Renewal_Ready_Exit {
 		$out = array();
 		foreach ( $items as $key => $label ) {
 			if ( 'customer-logout' === $key ) {
-				$out[ self::ENDPOINT ] = __( 'End subscription', 'renewal-ready' );
+				$out[ self::ENDPOINT ] = __( 'End subscription', 'facilo-renewal-ready' );
 			}
 			$out[ $key ] = $label;
 		}
 		if ( ! isset( $out[ self::ENDPOINT ] ) ) {
-			$out[ self::ENDPOINT ] = __( 'End subscription', 'renewal-ready' );
+			$out[ self::ENDPOINT ] = __( 'End subscription', 'facilo-renewal-ready' );
 		}
 		return $out;
 	}
@@ -98,7 +98,7 @@ class Renewal_Ready_Exit {
 	 */
 	public static function register_block() {
 		wp_register_script( 'renewal-ready-exit-editor', Renewal_Ready_Plugin::asset( 'js/exit-editor.js' ), array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-i18n' ), RENEWAL_READY_VERSION, true );
-		wp_set_script_translations( 'renewal-ready-exit-editor', 'renewal-ready' );
+		wp_set_script_translations( 'renewal-ready-exit-editor', 'facilo-renewal-ready' );
 		wp_register_style( 'renewal-ready-account', Renewal_Ready_Plugin::asset( 'css/account.css' ), array(), RENEWAL_READY_VERSION );
 		register_block_type(
 			RENEWAL_READY_DIR . 'blocks/exit',
@@ -149,11 +149,11 @@ class Renewal_Ready_Exit {
 		return (array) apply_filters(
 			'renewal_ready_exit_reasons',
 			array(
-				'price'   => __( 'It costs too much', 'renewal-ready' ),
-				'use'     => __( 'I don\'t use it enough', 'renewal-ready' ),
-				'switch'  => __( 'I\'m moving to another shop', 'renewal-ready' ),
-				'problem' => __( 'Something went wrong', 'renewal-ready' ),
-				'other'   => __( 'Something else', 'renewal-ready' ),
+				'price'   => __( 'It costs too much', 'facilo-renewal-ready' ),
+				'use'     => __( 'I don\'t use it enough', 'facilo-renewal-ready' ),
+				'switch'  => __( 'I\'m moving to another shop', 'facilo-renewal-ready' ),
+				'problem' => __( 'Something went wrong', 'facilo-renewal-ready' ),
+				'other'   => __( 'Something else', 'facilo-renewal-ready' ),
 			)
 		);
 	}
@@ -165,14 +165,14 @@ class Renewal_Ready_Exit {
 		if ( ! isset( $_POST['renewal_ready_end'], $_POST['_rr_nonce'] ) || ! is_user_logged_in() ) {
 			return;
 		}
-		$id = absint( wp_unslash( $_POST['renewal_ready_end'] ) );
-		if ( ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['_rr_nonce'] ) ), 'renewal_ready_end_' . $id ) ) {
-			wc_add_notice( __( 'That link has expired. Please try again.', 'renewal-ready' ), 'error' );
+		if ( ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['_rr_nonce'] ) ), 'renewal_ready_end_' . absint( wp_unslash( $_POST['renewal_ready_end'] ) ) ) ) {
+			wc_add_notice( __( 'That link has expired. Please try again.', 'facilo-renewal-ready' ), 'error' );
 			return;
 		}
+		$id   = absint( wp_unslash( $_POST['renewal_ready_end'] ) );
 		$subs = self::customer_subs( get_current_user_id() );
 		if ( ! isset( $subs[ $id ] ) ) {
-			wc_add_notice( __( 'We couldn\'t find that subscription in your account.', 'renewal-ready' ), 'error' );
+			wc_add_notice( __( 'We couldn\'t find that subscription in your account.', 'facilo-renewal-ready' ), 'error' );
 			return;
 		}
 		$reasons = self::reasons();
@@ -209,11 +209,11 @@ class Renewal_Ready_Exit {
 		);
 		$src  = Renewal_Ready_Sources::active();
 		if ( ! $src ) {
-			return new WP_Error( 'rr_no_source', __( 'No subscription plugin is active.', 'renewal-ready' ) );
+			return new WP_Error( 'rr_no_source', __( 'No subscription plugin is active.', 'facilo-renewal-ready' ) );
 		}
 		$sub = $src->get( $id );
 		if ( ! $sub ) {
-			return new WP_Error( 'rr_not_found', __( 'We couldn\'t find that subscription.', 'renewal-ready' ) );
+			return new WP_Error( 'rr_not_found', __( 'We couldn\'t find that subscription.', 'facilo-renewal-ready' ) );
 		}
 		if ( 'ending' === $sub['status'] ) {
 			$end = (string) $src->meta_get( $id, '_rr_end_at' );
@@ -229,13 +229,13 @@ class Renewal_Ready_Exit {
 		}
 		$note = 'account' === $args['via']
 			/* translators: %s: end date. */
-			? __( 'Renewal Ready: the customer ended this subscription in My Account. It ends on %s.', 'renewal-ready' )
+			? __( 'Renewal Ready: the customer ended this subscription in My Account. It ends on %s.', 'facilo-renewal-ready' )
 			/* translators: %s: end date. */
-			: __( 'Renewal Ready: this subscription was ended. It ends on %s.', 'renewal-ready' );
+			: __( 'Renewal Ready: this subscription was ended. It ends on %s.', 'facilo-renewal-ready' );
 		$text = sprintf( $note, Renewal_Ready_Plugin::date_label( $end ) );
 		if ( '' !== $args['reason'] ) {
 			/* translators: %s: reason. */
-			$text .= ' ' . sprintf( __( 'Reason given: %s.', 'renewal-ready' ), $args['reason'] );
+			$text .= ' ' . sprintf( __( 'Reason given: %s.', 'facilo-renewal-ready' ), $args['reason'] );
 		}
 		$src->note( $id, $text );
 		Renewal_Ready_Notice_Log::ended( $src, $id, array( 'requested' => $today ) );
@@ -307,19 +307,19 @@ class Renewal_Ready_Exit {
 	 */
 	private static function listing( array $subs ) {
 		if ( ! $subs ) {
-			echo '<p>' . esc_html__( 'You have no subscriptions to end.', 'renewal-ready' ) . '</p>';
+			echo '<p>' . esc_html__( 'You have no subscriptions to end.', 'facilo-renewal-ready' ) . '</p>';
 			return;
 		}
-		echo '<p class="rr-x-lead">' . esc_html__( 'Choose the subscription you want to end. You can keep using it until the end of the time you\'ve paid for.', 'renewal-ready' ) . '</p><ul class="rr-x-list">';
+		echo '<p class="rr-x-lead">' . esc_html__( 'Choose the subscription you want to end. You can keep using it until the end of the time you\'ve paid for.', 'facilo-renewal-ready' ) . '</p><ul class="rr-x-list">';
 		foreach ( $subs as $sub ) {
 			/* translators: 1: amount, 2: period such as month. */
-			$price = sprintf( __( '%1$s every %2$s', 'renewal-ready' ), Renewal_Ready_Plugin::money( $sub['recurring_amount'], $sub['currency'] ), esc_html( Renewal_Ready_Plugin::frequency( $sub['period'], $sub['interval'] ) ) );
+			$price = sprintf( __( '%1$s every %2$s', 'facilo-renewal-ready' ), Renewal_Ready_Plugin::money( $sub['recurring_amount'], $sub['currency'] ), esc_html( Renewal_Ready_Plugin::frequency( $sub['period'], $sub['interval'] ) ) );
 			echo '<li><div><strong>' . esc_html( $sub['product_name'] ) . '</strong><span>' . wp_kses_post( $price ) . '</span>';
 			if ( 'ending' === $sub['status'] ) {
 				/* translators: %s: date. */
-				echo '<em>' . esc_html( sprintf( __( 'Ends on %s', 'renewal-ready' ), Renewal_Ready_Plugin::date_label( self::end_date( $sub ) ) ) ) . '</em></div>';
+				echo '<em>' . esc_html( sprintf( __( 'Ends on %s', 'facilo-renewal-ready' ), Renewal_Ready_Plugin::date_label( self::end_date( $sub ) ) ) ) . '</em></div>';
 			} else {
-				echo '</div><a class="rr-x-b" href="' . esc_url( self::url( $sub['id'] ) ) . '">' . esc_html__( 'End subscription', 'renewal-ready' ) . '</a>';
+				echo '</div><a class="rr-x-b" href="' . esc_url( self::url( $sub['id'] ) ) . '">' . esc_html__( 'End subscription', 'facilo-renewal-ready' ) . '</a>';
 			}
 			echo '</li>';
 		}
@@ -337,31 +337,31 @@ class Renewal_Ready_Exit {
 			return;
 		}
 		$end = self::end_date( $sub );
-		echo '<a class="rr-x-back" href="' . esc_url( self::url() ) . '">&lsaquo; ' . esc_html__( 'Back to your subscriptions', 'renewal-ready' ) . '</a>';
+		echo '<a class="rr-x-back" href="' . esc_url( self::url() ) . '">&lsaquo; ' . esc_html__( 'Back to your subscriptions', 'facilo-renewal-ready' ) . '</a>';
 		/* translators: %s: product name. */
-		echo '<h2 class="rr-x-h">' . esc_html( sprintf( __( 'End your %s subscription?', 'renewal-ready' ), $sub['product_name'] ) ) . '</h2>';
-		echo '<p class="rr-x-lead">' . esc_html__( 'It will stop renewing and you won\'t be charged again.', 'renewal-ready' );
+		echo '<h2 class="rr-x-h">' . esc_html( sprintf( __( 'End your %s subscription?', 'facilo-renewal-ready' ), $sub['product_name'] ) ) . '</h2>';
+		echo '<p class="rr-x-lead">' . esc_html__( 'It will stop renewing and you won\'t be charged again.', 'facilo-renewal-ready' );
 		if ( $end && $end > Renewal_Ready_Plugin::today() ) {
 			/* translators: %s: date. */
-			echo ' ' . esc_html( sprintf( __( 'You can keep using it until %s.', 'renewal-ready' ), Renewal_Ready_Plugin::date_label( $end ) ) );
+			echo ' ' . esc_html( sprintf( __( 'You can keep using it until %s.', 'facilo-renewal-ready' ), Renewal_Ready_Plugin::date_label( $end ) ) );
 		}
 		echo '</p><dl class="rr-x-sum">';
 		/* translators: 1: amount, 2: period such as month. */
-		$price = sprintf( __( '%1$s every %2$s', 'renewal-ready' ), Renewal_Ready_Plugin::money( $sub['recurring_amount'], $sub['currency'] ), esc_html( Renewal_Ready_Plugin::frequency( $sub['period'], $sub['interval'] ) ) );
-		echo '<div><dt>' . esc_html__( 'Subscription', 'renewal-ready' ) . '</dt><dd>' . esc_html( $sub['product_name'] ) . ', ' . wp_kses_post( $price ) . '</dd></div>';
+		$price = sprintf( __( '%1$s every %2$s', 'facilo-renewal-ready' ), Renewal_Ready_Plugin::money( $sub['recurring_amount'], $sub['currency'] ), esc_html( Renewal_Ready_Plugin::frequency( $sub['period'], $sub['interval'] ) ) );
+		echo '<div><dt>' . esc_html__( 'Subscription', 'facilo-renewal-ready' ) . '</dt><dd>' . esc_html( $sub['product_name'] ) . ', ' . wp_kses_post( $price ) . '</dd></div>';
 		if ( $end ) {
-			echo '<div><dt>' . esc_html__( 'Paid until', 'renewal-ready' ) . '</dt><dd>' . esc_html( Renewal_Ready_Plugin::date_label( $end ) ) . '</dd></div>';
+			echo '<div><dt>' . esc_html__( 'Paid until', 'facilo-renewal-ready' ) . '</dt><dd>' . esc_html( Renewal_Ready_Plugin::date_label( $end ) ) . '</dd></div>';
 		}
-		echo '<div><dt>' . esc_html__( 'For', 'renewal-ready' ) . '</dt><dd>' . esc_html( $sub['email'] ) . '</dd></div></dl>';
+		echo '<div><dt>' . esc_html__( 'For', 'facilo-renewal-ready' ) . '</dt><dd>' . esc_html( $sub['email'] ) . '</dd></div></dl>';
 		echo '<form method="post" class="rr-x-form">';
 		wp_nonce_field( 'renewal_ready_end_' . $sub['id'], '_rr_nonce' );
-		echo '<label class="rr-x-lab" for="rr-reason">' . esc_html__( 'Tell us why (optional)', 'renewal-ready' ) . '</label><span class="rr-x-hint">' . esc_html__( 'You can skip this.', 'renewal-ready' ) . '</span>';
-		echo '<select class="rr-x-sel" name="rr_reason" id="rr-reason"><option value="">' . esc_html__( 'Choose a reason', 'renewal-ready' ) . '</option>';
+		echo '<label class="rr-x-lab" for="rr-reason">' . esc_html__( 'Tell us why (optional)', 'facilo-renewal-ready' ) . '</label><span class="rr-x-hint">' . esc_html__( 'You can skip this.', 'facilo-renewal-ready' ) . '</span>';
+		echo '<select class="rr-x-sel" name="rr_reason" id="rr-reason"><option value="">' . esc_html__( 'Choose a reason', 'facilo-renewal-ready' ) . '</option>';
 		foreach ( self::reasons() as $k => $label ) {
 			echo '<option value="' . esc_attr( $k ) . '">' . esc_html( $label ) . '</option>';
 		}
-		echo '</select><div class="rr-x-btns"><button type="submit" class="rr-x-b" name="renewal_ready_end" value="' . esc_attr( $sub['id'] ) . '">' . esc_html__( 'End subscription', 'renewal-ready' ) . '</button>';
-		echo '<a class="rr-x-b" href="' . esc_url( $sub['view_url'] ? $sub['view_url'] : self::url() ) . '">' . esc_html__( 'Keep my subscription', 'renewal-ready' ) . '</a></div></form>';
+		echo '</select><div class="rr-x-btns"><button type="submit" class="rr-x-b" name="renewal_ready_end" value="' . esc_attr( $sub['id'] ) . '">' . esc_html__( 'End subscription', 'facilo-renewal-ready' ) . '</button>';
+		echo '<a class="rr-x-b" href="' . esc_url( $sub['view_url'] ? $sub['view_url'] : self::url() ) . '">' . esc_html__( 'Keep my subscription', 'facilo-renewal-ready' ) . '</a></div></form>';
 	}
 
 	/**
@@ -372,16 +372,16 @@ class Renewal_Ready_Exit {
 	private static function done( array $sub ) {
 		$end = self::end_date( $sub );
 		echo '<div class="rr-x-panel" role="status"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffbf47"/><path d="m14 24.5 7 7 13-14" fill="none" stroke="#0b0c0c" stroke-width="4" stroke-linecap="square"/></svg>';
-		echo '<h2>' . esc_html__( 'Done. Your subscription has ended.', 'renewal-ready' ) . '</h2><p>';
+		echo '<h2>' . esc_html__( 'Done. Your subscription has ended.', 'facilo-renewal-ready' ) . '</h2><p>';
 		/* translators: 1: email address, 2: date. */
-		$text = esc_html__( 'We\'ve emailed a confirmation to %1$s. It ends on %2$s.', 'renewal-ready' );
+		$text = esc_html__( 'We\'ve emailed a confirmation to %1$s. It ends on %2$s.', 'facilo-renewal-ready' );
 		printf( $text, esc_html( $sub['email'] ), '<mark>' . esc_html( Renewal_Ready_Plugin::date_label( $end ? $end : Renewal_Ready_Plugin::today() ) ) . '</mark>' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
-		echo '</p></div><section class="rr-x-next"><h3>' . esc_html__( 'What happens now', 'renewal-ready' ) . '</h3><ul>';
-		echo '<li>' . esc_html__( 'We won\'t take any more payments.', 'renewal-ready' ) . '</li>';
+		echo '</p></div><section class="rr-x-next"><h3>' . esc_html__( 'What happens now', 'facilo-renewal-ready' ) . '</h3><ul>';
+		echo '<li>' . esc_html__( 'We won\'t take any more payments.', 'facilo-renewal-ready' ) . '</li>';
 		if ( $end && $end > Renewal_Ready_Plugin::today() ) {
-			echo '<li>' . esc_html__( 'You keep what you\'ve paid for until the end date.', 'renewal-ready' ) . '</li>';
+			echo '<li>' . esc_html__( 'You keep what you\'ve paid for until the end date.', 'facilo-renewal-ready' ) . '</li>';
 		}
-		echo '<li>' . esc_html__( 'Keep the email as your proof.', 'renewal-ready' ) . '</li></ul></section>';
+		echo '<li>' . esc_html__( 'Keep the email as your proof.', 'facilo-renewal-ready' ) . '</li></ul></section>';
 	}
 
 	/**
@@ -393,22 +393,22 @@ class Renewal_Ready_Exit {
 		wp_enqueue_style( 'renewal-ready-account' );
 		$account = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : home_url( '/' );
 		$email   = Renewal_Ready_Plugin::contact_email();
-		$out     = '<section class="rr-exit"><h2>' . esc_html__( 'How to end your subscription', 'renewal-ready' ) . '</h2><ol>';
+		$out     = '<section class="rr-exit"><h2>' . esc_html__( 'How to end your subscription', 'facilo-renewal-ready' ) . '</h2><ol>';
 		/* translators: %s: My Account link. */
-		$out .= '<li>' . sprintf( esc_html__( 'Log in to %s.', 'renewal-ready' ), '<a href="' . esc_url( $account ) . '">' . esc_html__( 'My Account', 'renewal-ready' ) . '</a>' ) . '</li>';
-		$out .= '<li>' . esc_html__( 'Open Subscriptions and choose the one you want to end.', 'renewal-ready' ) . '</li>';
-		$out .= '<li>' . esc_html__( 'Click End subscription and confirm. We\'ll email your confirmation straight away.', 'renewal-ready' ) . '</li></ol>';
-		$out .= '<a class="rr-x-b dark rr-exit-go" href="' . esc_url( self::url() ) . '">' . esc_html__( 'End a subscription', 'renewal-ready' ) . '</a>';
+		$out .= '<li>' . sprintf( esc_html__( 'Log in to %s.', 'facilo-renewal-ready' ), '<a href="' . esc_url( $account ) . '">' . esc_html__( 'My Account', 'facilo-renewal-ready' ) . '</a>' ) . '</li>';
+		$out .= '<li>' . esc_html__( 'Open Subscriptions and choose the one you want to end.', 'facilo-renewal-ready' ) . '</li>';
+		$out .= '<li>' . esc_html__( 'Click End subscription and confirm. We\'ll email your confirmation straight away.', 'facilo-renewal-ready' ) . '</li></ol>';
+		$out .= '<a class="rr-x-b dark rr-exit-go" href="' . esc_url( self::url() ) . '">' . esc_html__( 'End a subscription', 'facilo-renewal-ready' ) . '</a>';
 		$out .= '<p class="rr-exit-help">' . sprintf(
 			/* translators: 1: reset password link, 2: email link. */
-			esc_html__( 'Can\'t log in? %1$s, or email us at %2$s and say clearly that you want to end your subscription.', 'renewal-ready' ),
-			'<a href="' . esc_url( wp_lostpassword_url() ) . '">' . esc_html__( 'Reset your password', 'renewal-ready' ) . '</a>',
+			esc_html__( 'Can\'t log in? %1$s, or email us at %2$s and say clearly that you want to end your subscription.', 'facilo-renewal-ready' ),
+			'<a href="' . esc_url( wp_lostpassword_url() ) . '">' . esc_html__( 'Reset your password', 'facilo-renewal-ready' ) . '</a>',
 			'<a href="' . esc_url( 'mailto:' . $email ) . '">' . esc_html( $email ) . '</a>'
 		) . '</p>';
 		$phone = (string) Renewal_Ready_Plugin::get( 'contact_phone' );
 		if ( '' !== $phone ) {
 			/* translators: %s: phone number. */
-			$out .= '<p class="rr-exit-help">' . esc_html( sprintf( __( 'You can also call us on %s.', 'renewal-ready' ), $phone ) ) . '</p>';
+			$out .= '<p class="rr-exit-help">' . esc_html( sprintf( __( 'You can also call us on %s.', 'facilo-renewal-ready' ), $phone ) ) . '</p>';
 		}
 		return $out . '</section>';
 	}
@@ -423,7 +423,7 @@ class Renewal_Ready_Exit {
 			array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
-				'post_title'   => __( 'How to end your subscription', 'renewal-ready' ),
+				'post_title'   => __( 'How to end your subscription', 'facilo-renewal-ready' ),
 				'post_name'    => 'cancel-subscription',
 				'post_content' => '<!-- wp:renewal-ready/exit /-->',
 			),

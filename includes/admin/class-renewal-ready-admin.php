@@ -49,7 +49,7 @@ class Renewal_Ready_Admin {
 	 * @return array
 	 */
 	public static function links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( self::url( 'settings' ) ) . '">' . esc_html__( 'Settings', 'renewal-ready' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( self::url( 'settings' ) ) . '">' . esc_html__( 'Settings', 'facilo-renewal-ready' ) . '</a>' );
 		return $links;
 	}
 
@@ -57,7 +57,7 @@ class Renewal_Ready_Admin {
 	 * Menu item.
 	 */
 	public static function menu() {
-		add_submenu_page( 'woocommerce', __( 'Renewal Ready', 'renewal-ready' ), __( 'Renewal Ready', 'renewal-ready' ), self::CAP, self::PAGE, array( __CLASS__, 'page' ) );
+		add_submenu_page( 'woocommerce', __( 'Renewal Ready', 'facilo-renewal-ready' ), __( 'Renewal Ready', 'facilo-renewal-ready' ), self::CAP, self::PAGE, array( __CLASS__, 'page' ) );
 	}
 
 	/**
@@ -72,7 +72,7 @@ class Renewal_Ready_Admin {
 		$bar->add_node(
 			array(
 				'id'    => 'renewal-ready-preview',
-				'title' => esc_html__( 'Renewal Ready: Preview mode', 'renewal-ready' ),
+				'title' => esc_html__( 'Renewal Ready: Preview mode', 'facilo-renewal-ready' ),
 				'href'  => self::url(),
 			)
 		);
@@ -87,33 +87,33 @@ class Renewal_Ready_Admin {
 		$lock = array( __CLASS__, 'locked' );
 		$tabs = array(
 			'overview'    => array(
-				'label'  => __( 'Overview', 'renewal-ready' ),
+				'label'  => __( 'Overview', 'facilo-renewal-ready' ),
 				'render' => array( __CLASS__, 'tab_readiness' ),
 			),
 			'readiness'   => array(
-				'label'  => __( 'Readiness', 'renewal-ready' ),
+				'label'  => __( 'Readiness', 'facilo-renewal-ready' ),
 				'render' => array( __CLASS__, 'tab_readiness' ),
 			),
 			'settings'    => array(
-				'label'  => __( 'Settings', 'renewal-ready' ),
+				'label'  => __( 'Settings', 'facilo-renewal-ready' ),
 				'render' => array( __CLASS__, 'tab_settings' ),
 			),
 			'emails'      => array(
-				'label'  => __( 'Emails', 'renewal-ready' ),
+				'label'  => __( 'Emails', 'facilo-renewal-ready' ),
 				'render' => array( __CLASS__, 'tab_emails' ),
 			),
 			'cooling-off' => array(
-				'label'  => __( 'Cooling-off', 'renewal-ready' ),
+				'label'  => __( 'Cooling-off', 'facilo-renewal-ready' ),
 				'render' => $lock,
 				'locked' => true,
 			),
 			'evidence'    => array(
-				'label'  => __( 'Evidence', 'renewal-ready' ),
+				'label'  => __( 'Evidence', 'facilo-renewal-ready' ),
 				'render' => $lock,
 				'locked' => true,
 			),
 			'templates'   => array(
-				'label'  => __( 'Templates', 'renewal-ready' ),
+				'label'  => __( 'Templates', 'facilo-renewal-ready' ),
 				'render' => $lock,
 				'locked' => true,
 			),
@@ -238,14 +238,14 @@ class Renewal_Ready_Admin {
 		$current = self::current( $tabs );
 		$pro     = class_exists( 'RRP_Free' ) || defined( 'RENEWAL_READY_PRO_VERSION' );
 		echo '<div class="wrap rr-admin">';
-		echo '<div class="rr-tit"><h1>' . esc_html__( 'Renewal Ready', 'renewal-ready' ) . '</h1>';
-		echo '<span class="a-pill">' . ( $pro ? esc_html__( 'Pro', 'renewal-ready' ) : esc_html__( 'Free', 'renewal-ready' ) ) . '</span></div>';
-		echo '<nav class="nav-tab-wrapper rr-tabs" aria-label="' . esc_attr__( 'Renewal Ready', 'renewal-ready' ) . '">';
+		echo '<div class="rr-tit"><h1>' . esc_html__( 'Renewal Ready', 'facilo-renewal-ready' ) . '</h1>';
+		echo '<span class="a-pill">' . ( $pro ? esc_html__( 'Pro', 'facilo-renewal-ready' ) : esc_html__( 'Free', 'facilo-renewal-ready' ) ) . '</span></div>';
+		echo '<nav class="nav-tab-wrapper rr-tabs" aria-label="' . esc_attr__( 'Renewal Ready', 'facilo-renewal-ready' ) . '">';
 		foreach ( $tabs as $slug => $t ) {
 			$cls = 'nav-tab' . ( $slug === $current ? ' nav-tab-active' : '' ) . ( ! empty( $t['locked'] ) ? ' a-pro' : '' );
 			echo '<a class="' . esc_attr( $cls ) . '" href="' . esc_url( self::url( $slug ) ) . '">' . esc_html( $t['label'] );
 			if ( ! empty( $t['locked'] ) ) {
-				echo ' <em>' . esc_html__( 'Pro', 'renewal-ready' ) . '</em>';
+				echo ' <em>' . esc_html__( 'Pro', 'facilo-renewal-ready' ) . '</em>';
 			}
 			echo '</a>';
 		}
@@ -255,7 +255,7 @@ class Renewal_Ready_Admin {
 		if ( ! Renewal_Ready_Sources::active() ) {
 			echo '<div class="a-banner a-err"><span class="a-bi">';
 			self::print_icon( 'bad' );
-			echo '</span><div><b>' . esc_html__( 'No subscription plugin found.', 'renewal-ready' ) . '</b> ' . esc_html__( 'Renewal Ready works with WP Swings Subscriptions, YITH WooCommerce Subscription and WooCommerce Subscriptions. Install one, and reminders start on the next daily run.', 'renewal-ready' ) . '</div></div>';
+			echo '</span><div><b>' . esc_html__( 'No subscription plugin found.', 'facilo-renewal-ready' ) . '</b> ' . esc_html__( 'Renewal Ready works with WP Swings Subscriptions, YITH WooCommerce Subscription and WooCommerce Subscriptions. Install one, and reminders start on the next daily run.', 'facilo-renewal-ready' ) . '</div></div>';
 		}
 		echo '<div class="rr-tab">';
 		if ( is_callable( $tabs[ $current ]['render'] ) ) {
@@ -271,19 +271,19 @@ class Renewal_Ready_Admin {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only.
 		$msg = isset( $_GET['rr-msg'] ) ? sanitize_key( wp_unslash( $_GET['rr-msg'] ) ) : '';
 		$all = array(
-			'saved'       => array( 'ok', __( 'Settings saved.', 'renewal-ready' ) ),
-			'window'      => array( 'bad', __( 'The reminder dates weren\'t saved. Use 1 to 60 days, with the "from" day further out than the "to" day.', 'renewal-ready' ) ),
-			'test'        => array( 'ok', __( 'Test sent. Check your inbox.', 'renewal-ready' ) ),
-			'test_fail'   => array( 'bad', __( 'The test couldn\'t be sent. Check that WordPress can send email.', 'renewal-ready' ) ),
-			'page'        => array( 'ok', __( 'Your "How to end your subscription" page is published.', 'renewal-ready' ) ),
-			'page_fail'   => array( 'bad', __( 'The page couldn\'t be created.', 'renewal-ready' ) ),
-			'placed'      => array( 'ok', __( 'The box now sits just above the checkout button.', 'renewal-ready' ) ),
-			'place_fail'  => array( 'bad', __( 'We couldn\'t place the box. Open your checkout page in the editor and add the "Subscription key information" block above the button.', 'renewal-ready' ) ),
-			'ran'         => array( 'ok', __( 'Daily run finished.', 'renewal-ready' ) ),
-			'tick'        => array( 'ok', __( 'The payment tick is on.', 'renewal-ready' ) ),
-			'preview'     => array( 'ok', __( 'Back in Preview mode. Customers get nothing until you go live.', 'renewal-ready' ) ),
-			'email_bad'   => array( 'bad', __( 'That contact email doesn\'t look right, so it wasn\'t saved.', 'renewal-ready' ) ),
-			'unavailable' => array( 'bad', __( 'That isn\'t available.', 'renewal-ready' ) ),
+			'saved'       => array( 'ok', __( 'Settings saved.', 'facilo-renewal-ready' ) ),
+			'window'      => array( 'bad', __( 'The reminder dates weren\'t saved. Use 1 to 60 days, with the "from" day further out than the "to" day.', 'facilo-renewal-ready' ) ),
+			'test'        => array( 'ok', __( 'Test sent. Check your inbox.', 'facilo-renewal-ready' ) ),
+			'test_fail'   => array( 'bad', __( 'The test couldn\'t be sent. Check that WordPress can send email.', 'facilo-renewal-ready' ) ),
+			'page'        => array( 'ok', __( 'Your "How to end your subscription" page is published.', 'facilo-renewal-ready' ) ),
+			'page_fail'   => array( 'bad', __( 'The page couldn\'t be created.', 'facilo-renewal-ready' ) ),
+			'placed'      => array( 'ok', __( 'The box now sits just above the checkout button.', 'facilo-renewal-ready' ) ),
+			'place_fail'  => array( 'bad', __( 'We couldn\'t place the box. Open your checkout page in the editor and add the "Subscription key information" block above the button.', 'facilo-renewal-ready' ) ),
+			'ran'         => array( 'ok', __( 'Daily run finished.', 'facilo-renewal-ready' ) ),
+			'tick'        => array( 'ok', __( 'The payment tick is on.', 'facilo-renewal-ready' ) ),
+			'preview'     => array( 'ok', __( 'Back in Preview mode. Customers get nothing until you go live.', 'facilo-renewal-ready' ) ),
+			'email_bad'   => array( 'bad', __( 'That contact email doesn\'t look right, so it wasn\'t saved.', 'facilo-renewal-ready' ) ),
+			'unavailable' => array( 'bad', __( 'That isn\'t available.', 'facilo-renewal-ready' ) ),
 		);
 		if ( ! isset( $all[ $msg ] ) ) {
 			return;
@@ -300,8 +300,8 @@ class Renewal_Ready_Admin {
 		if ( ! Renewal_Ready_Plugin::is_live() ) {
 			echo '<div class="a-banner" id="rr-banner"><span class="a-bi">';
 			self::print_icon( 'warn' );
-			echo '</span><div><b>' . esc_html__( 'Preview mode.', 'renewal-ready' ) . '</b> ' . esc_html__( 'Notices are written to each subscription\'s notes but not emailed. Check a few, then go live.', 'renewal-ready' ) . '</div>';
-			self::button( 'golive', __( 'Go live', 'renewal-ready' ), true );
+			echo '</span><div><b>' . esc_html__( 'Preview mode.', 'facilo-renewal-ready' ) . '</b> ' . esc_html__( 'Notices are written to each subscription\'s notes but not emailed. Check a few, then go live.', 'facilo-renewal-ready' ) . '</div>';
+			self::button( 'golive', __( 'Go live', 'facilo-renewal-ready' ), true );
 			echo '</div>';
 			return;
 		}
@@ -309,7 +309,7 @@ class Renewal_Ready_Admin {
 			Renewal_Ready_Plugin::set_state( 'live_banner', null );
 			echo '<div class="a-banner a-live" role="status"><span class="a-bi">';
 			self::print_icon( 'ok' );
-			echo '</span><div>' . esc_html__( 'Renewal Ready is live. Reminders and confirmations now go to your customers.', 'renewal-ready' ) . '</div></div>';
+			echo '</span><div>' . esc_html__( 'Renewal Ready is live. Reminders and confirmations now go to your customers.', 'facilo-renewal-ready' ) . '</div></div>';
 		}
 	}
 
@@ -336,21 +336,21 @@ class Renewal_Ready_Admin {
 	 * Locked Pro tab.
 	 */
 	public static function locked() {
-		echo '<div class="a-card a-pad a-lock"><p>' . esc_html__( 'Cooling-off refunds, one-click exits and an evidence pack. Renewal Ready Pro, from £29 a year.', 'renewal-ready' ) . '</p>';
+		echo '<div class="a-card a-pad a-lock"><p>' . esc_html__( 'Cooling-off refunds, one-click exits and an evidence pack. Renewal Ready Pro, from £29 a year.', 'facilo-renewal-ready' ) . '</p>';
 		/**
 		 * Where "See Pro" points.
 		 *
 		 * @param string $url URL.
 		 */
 		$url = apply_filters( 'renewal_ready_pro_url', 'https://renewalready.facilo.es/?utm_source=plugin&utm_medium=locked-tab' );
-		echo '<a class="button button-primary" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html__( 'See Pro', 'renewal-ready' ) . '</a></div>';
+		echo '<a class="button button-primary" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html__( 'See Pro', 'facilo-renewal-ready' ) . '</a></div>';
 	}
 
 	/**
 	 * Disclaimer line.
 	 */
 	private static function disclaimer() {
-		echo '<p class="a-disc">' . esc_html__( 'Renewal Ready is a tool to help you follow the UK\'s subscription rules. It isn\'t legal advice.', 'renewal-ready' ) . '</p>';
+		echo '<p class="a-disc">' . esc_html__( 'Renewal Ready is a tool to help you follow the UK\'s subscription rules. It isn\'t legal advice.', 'facilo-renewal-ready' ) . '</p>';
 	}
 
 	/**
@@ -368,9 +368,9 @@ class Renewal_Ready_Admin {
 		}
 		echo '</div>';
 		if ( 'ok' !== $s && '' !== $i['fix'] ) {
-			self::button( $i['fix'], '' !== $i['fix_label'] ? $i['fix_label'] : __( 'Fix it', 'renewal-ready' ), 'bad' === $s );
+			self::button( $i['fix'], '' !== $i['fix_label'] ? $i['fix_label'] : __( 'Fix it', 'facilo-renewal-ready' ), 'bad' === $s );
 		} elseif ( 'ok' !== $s && '' !== $i['url'] ) {
-			echo '<a class="button" href="' . esc_url( $i['url'] ) . '">' . esc_html( '' !== $i['fix_label'] ? $i['fix_label'] : __( 'Open', 'renewal-ready' ) ) . '</a>';
+			echo '<a class="button" href="' . esc_url( $i['url'] ) . '">' . esc_html( '' !== $i['fix_label'] ? $i['fix_label'] : __( 'Open', 'facilo-renewal-ready' ) ) . '</a>';
 		}
 		echo '</li>';
 	}
@@ -385,13 +385,13 @@ class Renewal_Ready_Admin {
 		$todo  = $total - $ok;
 		$sum   = $todo
 			/* translators: 1: ready, 2: total, 3: number to fix. */
-			? sprintf( _n( '%1$d of %2$d ready. Fix the %3$d below and you\'re set.', '%1$d of %2$d ready. Fix the %3$d below and you\'re set.', $todo, 'renewal-ready' ), $ok, $total, $todo )
+			? sprintf( _n( '%1$d of %2$d ready. Fix the %3$d below and you\'re set.', '%1$d of %2$d ready. Fix the %3$d below and you\'re set.', $todo, 'facilo-renewal-ready' ), $ok, $total, $todo )
 			/* translators: 1: ready, 2: total. */
-			: sprintf( __( '%1$d of %2$d ready. All set.', 'renewal-ready' ), $ok, $total );
+			: sprintf( __( '%1$d of %2$d ready. All set.', 'facilo-renewal-ready' ), $ok, $total );
 		$dash = $total ? round( 119.4 * $ok / $total, 1 ) : 0;
 		echo '<div class="a-grid"><section class="a-card"><header class="a-card-h">';
 		echo '<div class="a-ring" data-dash="' . esc_attr( $dash ) . '"><svg viewBox="0 0 46 46" aria-hidden="true"><circle class="a-ring-bg" cx="23" cy="23" r="19"/><circle class="a-ring-fg" cx="23" cy="23" r="19"/></svg><b>' . esc_html( $ok ) . '</b></div>';
-		echo '<div><h2>' . esc_html__( 'Readiness check', 'renewal-ready' ) . '</h2><p>' . esc_html( $sum ) . '</p></div></header>';
+		echo '<div><h2>' . esc_html__( 'Readiness check', 'facilo-renewal-ready' ) . '</h2><p>' . esc_html( $sum ) . '</p></div></header>';
 		echo '<ol class="a-list">';
 		foreach ( $items as $i ) {
 			if ( 'ok' !== $i['status'] ) {
@@ -401,7 +401,7 @@ class Renewal_Ready_Admin {
 		echo '</ol>';
 		if ( $ok ) {
 			/* translators: %d: number ready. */
-			echo '<button type="button" class="a-more" aria-expanded="' . ( $todo ? 'false' : 'true' ) . '" aria-controls="rr-done"><span>' . esc_html( sprintf( __( '%d ready', 'renewal-ready' ), $ok ) ) . '</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m3 5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>';
+			echo '<button type="button" class="a-more" aria-expanded="' . ( $todo ? 'false' : 'true' ) . '" aria-controls="rr-done"><span>' . esc_html( sprintf( __( '%d ready', 'facilo-renewal-ready' ), $ok ) ) . '</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m3 5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>';
 			echo '<ol class="a-list a-done" id="rr-done"' . ( $todo ? ' hidden' : '' ) . '>';
 			foreach ( $items as $i ) {
 				if ( 'ok' === $i['status'] ) {
@@ -422,11 +422,11 @@ class Renewal_Ready_Admin {
 	 */
 	private static function side_run() {
 		$last = (int) Renewal_Ready_Plugin::state( 'last_run', 0 );
-		echo '<section class="a-card a-pad"><h3>' . esc_html__( 'What customers will get', 'renewal-ready' ) . '</h3><ul class="a-next">';
-		echo '<li><span class="a-tag' . ( Renewal_Ready_Plugin::is_live() ? ' a-tlive' : '' ) . '">' . ( Renewal_Ready_Plugin::is_live() ? esc_html__( 'Will send', 'renewal-ready' ) : esc_html__( 'Would send', 'renewal-ready' ) ) . '</span>';
-		echo '<b>' . esc_html__( 'Reminders due today', 'renewal-ready' ) . '</b><span>' . esc_html__( 'Next daily run', 'renewal-ready' ) . '</span><time>' . esc_html( wp_date( 'j M, H:i', Renewal_Ready_Runner::next_eight() ) ) . '</time></li>';
-		echo '<li><b>' . esc_html__( 'Last run', 'renewal-ready' ) . '</b><span>' . ( $last ? esc_html( wp_date( 'j M, H:i', $last ) ) : esc_html__( 'Not yet', 'renewal-ready' ) ) . '</span></li></ul>';
-		self::button( 'run_now', __( 'Run now', 'renewal-ready' ) );
+		echo '<section class="a-card a-pad"><h3>' . esc_html__( 'What customers will get', 'facilo-renewal-ready' ) . '</h3><ul class="a-next">';
+		echo '<li><span class="a-tag' . ( Renewal_Ready_Plugin::is_live() ? ' a-tlive' : '' ) . '">' . ( Renewal_Ready_Plugin::is_live() ? esc_html__( 'Will send', 'facilo-renewal-ready' ) : esc_html__( 'Would send', 'facilo-renewal-ready' ) ) . '</span>';
+		echo '<b>' . esc_html__( 'Reminders due today', 'facilo-renewal-ready' ) . '</b><span>' . esc_html__( 'Next daily run', 'facilo-renewal-ready' ) . '</span><time>' . esc_html( wp_date( 'j M, H:i', Renewal_Ready_Runner::next_eight() ) ) . '</time></li>';
+		echo '<li><b>' . esc_html__( 'Last run', 'facilo-renewal-ready' ) . '</b><span>' . ( $last ? esc_html( wp_date( 'j M, H:i', $last ) ) : esc_html__( 'Not yet', 'facilo-renewal-ready' ) ) . '</span></li></ul>';
+		self::button( 'run_now', __( 'Run now', 'facilo-renewal-ready' ) );
 		echo '</section>';
 	}
 
@@ -434,22 +434,22 @@ class Renewal_Ready_Admin {
 	 * Side card: which subscription plugins were found.
 	 */
 	private static function side_sources() {
-		echo '<section class="a-card a-pad"><h3>' . esc_html__( 'Works with', 'renewal-ready' ) . '</h3>';
+		echo '<section class="a-card a-pad"><h3>' . esc_html__( 'Works with', 'facilo-renewal-ready' ) . '</h3>';
 		$using = Renewal_Ready_Sources::active();
 		foreach ( Renewal_Ready_Sources::all() as $id => $src ) {
 			$on = $src->is_active();
 			echo '<p class="a-src' . ( $on ? '' : ' a-off' ) . '"><b>' . esc_html( $src->label() ) . '</b>';
 			if ( 'wcs' === $id ) {
-				echo ' <em>' . esc_html__( 'beta', 'renewal-ready' ) . '</em>';
+				echo ' <em>' . esc_html__( 'beta', 'facilo-renewal-ready' ) . '</em>';
 			}
 			if ( ! $on ) {
-				echo '<span>' . esc_html__( 'Not installed', 'renewal-ready' ) . '</span>';
+				echo '<span>' . esc_html__( 'Not installed', 'facilo-renewal-ready' ) . '</span>';
 			} elseif ( $using && $using->id() === $src->id() ) {
 				$n = count( (array) $src->ids( 'active', 0, 501 ) );
 				/* translators: %s: count. */
-				echo '<span>' . esc_html( sprintf( _n( '%s active subscription', '%s active subscriptions', $n, 'renewal-ready' ), $n > 500 ? '500+' : number_format_i18n( $n ) ) ) . '</span>';
+				echo '<span>' . esc_html( sprintf( _n( '%s active subscription', '%s active subscriptions', $n, 'facilo-renewal-ready' ), $n > 500 ? '500+' : number_format_i18n( $n ) ) ) . '</span>';
 			} else {
-				echo '<span>' . esc_html__( 'Found, not in use', 'renewal-ready' ) . '</span>';
+				echo '<span>' . esc_html__( 'Found, not in use', 'facilo-renewal-ready' ) . '</span>';
 			}
 			echo '</p>';
 		}
@@ -464,7 +464,7 @@ class Renewal_Ready_Admin {
 	 * @param string $help  Help text.
 	 */
 	private static function check( $key, $label, $help = '' ) {
-		echo '<tr><th scope="row">' . esc_html( $label ) . '</th><td><label><input type="checkbox" name="rr[' . esc_attr( $key ) . ']" id="rr-' . esc_attr( $key ) . '" value="yes"' . checked( 'yes', Renewal_Ready_Plugin::get( $key ), false ) . '> ' . esc_html__( 'On', 'renewal-ready' ) . '</label>';
+		echo '<tr><th scope="row">' . esc_html( $label ) . '</th><td><label><input type="checkbox" name="rr[' . esc_attr( $key ) . ']" id="rr-' . esc_attr( $key ) . '" value="yes"' . checked( 'yes', Renewal_Ready_Plugin::get( $key ), false ) . '> ' . esc_html__( 'On', 'facilo-renewal-ready' ) . '</label>';
 		if ( '' !== $help ) {
 			echo '<p class="description">' . esc_html( $help ) . '</p>';
 		}
@@ -503,67 +503,67 @@ class Renewal_Ready_Admin {
 		wp_nonce_field( 'renewal_ready_save', '_rr_nonce' );
 		echo '<table class="form-table" role="presentation">';
 
-		echo '<tr><th scope="row">' . esc_html__( 'Mode', 'renewal-ready' ) . '</th><td><fieldset>';
+		echo '<tr><th scope="row">' . esc_html__( 'Mode', 'facilo-renewal-ready' ) . '</th><td><fieldset>';
 		foreach ( array(
-			'preview' => __( 'Preview', 'renewal-ready' ),
-			'live'    => __( 'Live', 'renewal-ready' ),
+			'preview' => __( 'Preview', 'facilo-renewal-ready' ),
+			'live'    => __( 'Live', 'facilo-renewal-ready' ),
 		) as $v => $l ) {
 			echo '<label class="rr-radio"><input type="radio" name="rr[mode]" value="' . esc_attr( $v ) . '"' . checked( $v, Renewal_Ready_Plugin::get( 'mode' ), false ) . '> ' . esc_html( $l ) . '</label>';
 		}
-		echo '<p class="description">' . esc_html__( 'In Preview, notices are written to each subscription\'s notes but not emailed.', 'renewal-ready' ) . '</p></fieldset></td></tr>';
+		echo '<p class="description">' . esc_html__( 'In Preview, notices are written to each subscription\'s notes but not emailed.', 'facilo-renewal-ready' ) . '</p></fieldset></td></tr>';
 
-		echo '<tr><th scope="row"><label for="rr-customers">' . esc_html__( 'Customers', 'renewal-ready' ) . '</label></th><td><select name="rr[customers]" id="rr-customers">';
+		echo '<tr><th scope="row"><label for="rr-customers">' . esc_html__( 'Customers', 'facilo-renewal-ready' ) . '</label></th><td><select name="rr[customers]" id="rr-customers">';
 		foreach ( array(
-			'all' => __( 'All customers', 'renewal-ready' ),
-			'uk'  => __( 'Only customers with a UK billing address', 'renewal-ready' ),
+			'all' => __( 'All customers', 'facilo-renewal-ready' ),
+			'uk'  => __( 'Only customers with a UK billing address', 'facilo-renewal-ready' ),
 		) as $v => $l ) {
 			echo '<option value="' . esc_attr( $v ) . '"' . selected( $v, Renewal_Ready_Plugin::get( 'customers' ), false ) . '>' . esc_html( $l ) . '</option>';
 		}
 		echo '</select></td></tr>';
 
 		/* translators: 1: from field, 2: to field. */
-		$line = __( 'from %1$s to %2$s days before the last day to end it', 'renewal-ready' );
-		echo '<tr><th scope="row">' . esc_html__( 'Reminder window', 'renewal-ready' ) . '</th><td class="rr-inline">' . wp_kses( sprintf( esc_html( $line ), self::num( 'window_max' ), self::num( 'window_min' ) ), $num_allowed ) . '</td></tr>';
+		$line = __( 'from %1$s to %2$s days before the last day to end it', 'facilo-renewal-ready' );
+		echo '<tr><th scope="row">' . esc_html__( 'Reminder window', 'facilo-renewal-ready' ) . '</th><td class="rr-inline">' . wp_kses( sprintf( esc_html( $line ), self::num( 'window_max' ), self::num( 'window_min' ) ), $num_allowed ) . '</td></tr>';
 		/* translators: 1: from field, 2: to field. */
-		$line = __( 'from %1$s to %2$s days before', 'renewal-ready' );
-		echo '<tr><th scope="row">' . esc_html__( 'Early reminder for yearly plans', 'renewal-ready' ) . '</th><td class="rr-inline">' . wp_kses( sprintf( esc_html( $line ), self::num( 'additional_max', 120 ), self::num( 'additional_min', 120 ) ), $num_allowed ) . '</td></tr>';
+		$line = __( 'from %1$s to %2$s days before', 'facilo-renewal-ready' );
+		echo '<tr><th scope="row">' . esc_html__( 'Early reminder for yearly plans', 'facilo-renewal-ready' ) . '</th><td class="rr-inline">' . wp_kses( sprintf( esc_html( $line ), self::num( 'additional_max', 120 ), self::num( 'additional_min', 120 ) ), $num_allowed ) . '</td></tr>';
 		/* translators: %s: days field. */
-		$line = __( 'Customers must end it at least %s days before a payment', 'renewal-ready' );
-		echo '<tr><th scope="row">' . esc_html__( 'Notice period', 'renewal-ready' ) . '</th><td class="rr-inline">' . wp_kses( sprintf( esc_html( $line ), self::num( 'notice_days', 30 ) ), $num_allowed ) . '</td></tr>';
+		$line = __( 'Customers must end it at least %s days before a payment', 'facilo-renewal-ready' );
+		echo '<tr><th scope="row">' . esc_html__( 'Notice period', 'facilo-renewal-ready' ) . '</th><td class="rr-inline">' . wp_kses( sprintf( esc_html( $line ), self::num( 'notice_days', 30 ) ), $num_allowed ) . '</td></tr>';
 
-		echo '<tr><th scope="row"><label for="rr-exit_page">' . esc_html__( 'Exit page', 'renewal-ready' ) . '</label></th><td>';
+		echo '<tr><th scope="row"><label for="rr-exit_page">' . esc_html__( 'Exit page', 'facilo-renewal-ready' ) . '</label></th><td>';
 		wp_dropdown_pages(
 			array(
 				'name'              => 'rr[exit_page]',
 				'id'                => 'rr-exit_page',
 				'selected'          => (int) Renewal_Ready_Plugin::get( 'exit_page' ),
-				'show_option_none'  => esc_html__( '— Choose a page —', 'renewal-ready' ),
+				'show_option_none'  => esc_html__( '— Choose a page —', 'facilo-renewal-ready' ),
 				'option_none_value' => '0',
 			)
 		);
-		echo '<p class="description">' . esc_html__( 'Linked from every notice and from the checkout box.', 'renewal-ready' ) . '</p></td></tr>';
+		echo '<p class="description">' . esc_html__( 'Linked from every notice and from the checkout box.', 'facilo-renewal-ready' ) . '</p></td></tr>';
 
-		echo '<tr><th scope="row"><label for="rr-contact_email">' . esc_html__( 'Contact email', 'renewal-ready' ) . '</label></th><td><input type="email" class="regular-text" name="rr[contact_email]" id="rr-contact_email" value="' . esc_attr( Renewal_Ready_Plugin::get( 'contact_email' ) ) . '" placeholder="' . esc_attr( get_option( 'admin_email' ) ) . '"></td></tr>';
-		echo '<tr><th scope="row"><label for="rr-contact_phone">' . esc_html__( 'Contact phone', 'renewal-ready' ) . '</label></th><td><input type="tel" class="regular-text" name="rr[contact_phone]" id="rr-contact_phone" value="' . esc_attr( Renewal_Ready_Plugin::get( 'contact_phone' ) ) . '"></td></tr>';
+		echo '<tr><th scope="row"><label for="rr-contact_email">' . esc_html__( 'Contact email', 'facilo-renewal-ready' ) . '</label></th><td><input type="email" class="regular-text" name="rr[contact_email]" id="rr-contact_email" value="' . esc_attr( Renewal_Ready_Plugin::get( 'contact_email' ) ) . '" placeholder="' . esc_attr( get_option( 'admin_email' ) ) . '"></td></tr>';
+		echo '<tr><th scope="row"><label for="rr-contact_phone">' . esc_html__( 'Contact phone', 'facilo-renewal-ready' ) . '</label></th><td><input type="tel" class="regular-text" name="rr[contact_phone]" id="rr-contact_phone" value="' . esc_attr( Renewal_Ready_Plugin::get( 'contact_phone' ) ) . '"></td></tr>';
 
-		echo '<tr><th scope="row">' . esc_html__( 'Payment tick at checkout', 'renewal-ready' ) . '</th><td><label><input type="checkbox" name="rr[tick]" id="rr-tick" value="yes"' . checked( 'yes', Renewal_Ready_Plugin::get( 'tick' ), false ) . '> ' . esc_html__( 'On', 'renewal-ready' ) . '</label>';
-		echo '<p class="rr-tick-warn"' . ( 'yes' === Renewal_Ready_Plugin::get( 'tick' ) ? ' hidden' : '' ) . '>' . esc_html__( 'Without it, customers may not be bound to pay.', 'renewal-ready' ) . '</p></td></tr>';
-		self::check( 'button_label', __( '"Subscribe and pay" button label', 'renewal-ready' ) );
-		self::check( 'product_box', __( 'Product page box', 'renewal-ready' ), __( 'Show the key information on subscription product pages too.', 'renewal-ready' ) );
-		self::check( 'skip_company', __( 'Skip orders with a company name', 'renewal-ready' ), __( 'The rules protect consumers. Business buyers get no notices.', 'renewal-ready' ) );
+		echo '<tr><th scope="row">' . esc_html__( 'Payment tick at checkout', 'facilo-renewal-ready' ) . '</th><td><label><input type="checkbox" name="rr[tick]" id="rr-tick" value="yes"' . checked( 'yes', Renewal_Ready_Plugin::get( 'tick' ), false ) . '> ' . esc_html__( 'On', 'facilo-renewal-ready' ) . '</label>';
+		echo '<p class="rr-tick-warn"' . ( 'yes' === Renewal_Ready_Plugin::get( 'tick' ) ? ' hidden' : '' ) . '>' . esc_html__( 'Without it, customers may not be bound to pay.', 'facilo-renewal-ready' ) . '</p></td></tr>';
+		self::check( 'button_label', __( '"Subscribe and pay" button label', 'facilo-renewal-ready' ) );
+		self::check( 'product_box', __( 'Product page box', 'facilo-renewal-ready' ), __( 'Show the key information on subscription product pages too.', 'facilo-renewal-ready' ) );
+		self::check( 'skip_company', __( 'Skip orders with a company name', 'facilo-renewal-ready' ), __( 'The rules protect consumers. Business buyers get no notices.', 'facilo-renewal-ready' ) );
 
 		if ( ! class_exists( 'RRP_Free' ) ) {
 			/* translators: %s: years field. */
-			$line = __( 'Keep notice records for %s years', 'renewal-ready' );
-			echo '<tr class="a-off"><th scope="row">' . esc_html__( 'Records', 'renewal-ready' ) . ' <em class="rr-pro">' . esc_html__( 'Pro', 'renewal-ready' ) . '</em></th><td class="rr-inline">' . wp_kses( sprintf( esc_html( $line ), '<input type="number" class="small-text" value="6" disabled aria-label="years">' ), $num_allowed ) . '</td></tr>';
+			$line = __( 'Keep notice records for %s years', 'facilo-renewal-ready' );
+			echo '<tr class="a-off"><th scope="row">' . esc_html__( 'Records', 'facilo-renewal-ready' ) . ' <em class="rr-pro">' . esc_html__( 'Pro', 'facilo-renewal-ready' ) . '</em></th><td class="rr-inline">' . wp_kses( sprintf( esc_html( $line ), '<input type="number" class="small-text" value="6" disabled aria-label="years">' ), $num_allowed ) . '</td></tr>';
 		}
-		self::check( 'delete_data', __( 'Delete data on uninstall', 'renewal-ready' ), __( 'Removes settings and notice records when you delete the plugin. Checkout agreements stay on their orders.', 'renewal-ready' ) );
+		self::check( 'delete_data', __( 'Delete data on uninstall', 'facilo-renewal-ready' ), __( 'Removes settings and notice records when you delete the plugin. Checkout agreements stay on their orders.', 'facilo-renewal-ready' ) );
 		echo '</table>';
 		/**
 		 * Print more settings rows (inside the form).
 		 */
 		do_action( 'renewal_ready_settings_after' );
-		submit_button( __( 'Save changes', 'renewal-ready' ) );
+		submit_button( __( 'Save changes', 'facilo-renewal-ready' ) );
 		echo '</form>';
 		self::disclaimer();
 	}
@@ -573,9 +573,9 @@ class Renewal_Ready_Admin {
 	 */
 	public static function tab_emails() {
 		$types = array(
-			'reminder'   => __( 'Renewal reminder', 'renewal-ready' ),
-			'additional' => __( 'Early yearly reminder', 'renewal-ready' ),
-			'end'        => __( 'Ending confirmation', 'renewal-ready' ),
+			'reminder'   => __( 'Renewal reminder', 'facilo-renewal-ready' ),
+			'additional' => __( 'Early yearly reminder', 'facilo-renewal-ready' ),
+			'end'        => __( 'Ending confirmation', 'facilo-renewal-ready' ),
 		);
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only.
 		$type = isset( $_GET['notice'] ) ? sanitize_key( wp_unslash( $_GET['notice'] ) ) : 'reminder';
@@ -583,36 +583,24 @@ class Renewal_Ready_Admin {
 			$type = 'reminder';
 		}
 		echo '<div class="a-grid"><section class="a-card"><header class="a-card-h rr-pick"><form method="get" action="' . esc_url( admin_url( 'admin.php' ) ) . '"><input type="hidden" name="page" value="' . esc_attr( self::PAGE ) . '"><input type="hidden" name="tab" value="emails">';
-		echo '<label for="rr-notice">' . esc_html__( 'Notice', 'renewal-ready' ) . '</label> <select name="notice" id="rr-notice" class="rr-autosubmit">';
+		echo '<label for="rr-notice">' . esc_html__( 'Notice', 'facilo-renewal-ready' ) . '</label> <select name="notice" id="rr-notice" class="rr-autosubmit">';
 		foreach ( $types as $k => $l ) {
 			echo '<option value="' . esc_attr( $k ) . '"' . selected( $k, $type, false ) . '>' . esc_html( $l ) . '</option>';
 		}
-		echo '</select> <noscript><button class="button">' . esc_html__( 'Show', 'renewal-ready' ) . '</button></noscript></form>';
-		self::button( 'test', __( 'Send me a test', 'renewal-ready' ), true, array( 'type' => $type ) );
+		echo '</select> <noscript><button class="button">' . esc_html__( 'Show', 'facilo-renewal-ready' ) . '</button></noscript></form>';
+		self::button( 'test', __( 'Send me a test', 'facilo-renewal-ready' ), true, array( 'type' => $type ) );
 		echo '</header>';
 		$html = Renewal_Ready_Emails::preview_html( $type );
 		echo '<iframe class="rr-preview" title="' . esc_attr( $types[ $type ] ) . '" sandbox="" srcdoc="' . esc_attr( $html ) . '"></iframe></section>';
-		echo '<aside class="a-side"><section class="a-card a-pad"><h3>' . esc_html__( 'About these emails', 'renewal-ready' ) . '</h3>';
-		echo '<p>' . esc_html__( 'They use your shop\'s WooCommerce email template. The key facts box comes first, as the rules ask.', 'renewal-ready' ) . '</p>';
+		echo '<aside class="a-side"><section class="a-card a-pad"><h3>' . esc_html__( 'About these emails', 'facilo-renewal-ready' ) . '</h3>';
+		echo '<p>' . esc_html__( 'They use your shop\'s WooCommerce email template. The key facts box comes first, as the rules ask.', 'facilo-renewal-ready' ) . '</p>';
 		/* translators: %s: email address. */
-		echo '<p>' . esc_html( sprintf( __( 'Tests go to %s.', 'renewal-ready' ), get_option( 'admin_email' ) ) ) . '</p>';
+		echo '<p>' . esc_html( sprintf( __( 'Tests go to %s.', 'facilo-renewal-ready' ), get_option( 'admin_email' ) ) ) . '</p>';
 		$email = Renewal_Ready_Emails::get( $type );
 		if ( $email ) {
-			echo '<a class="button" href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=email&section=' . strtolower( get_class( $email ) ) ) ) . '">' . esc_html__( 'Subject and wording', 'renewal-ready' ) . '</a>';
+			echo '<a class="button" href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=email&section=' . strtolower( get_class( $email ) ) ) ) . '">' . esc_html__( 'Subject and wording', 'facilo-renewal-ready' ) . '</a>';
 		}
 		echo '</section></aside></div>';
-	}
-
-	/**
-	 * Check the nonce and capability for a posted action.
-	 *
-	 * @param string $nonce_action Nonce action.
-	 */
-	private static function guard( $nonce_action ) {
-		if ( ! current_user_can( self::CAP ) ) {
-			wp_die( esc_html__( 'Sorry, you can\'t do that.', 'renewal-ready' ), 403 );
-		}
-		check_admin_referer( $nonce_action, '_rr_nonce' );
 	}
 
 	/**
@@ -646,19 +634,25 @@ class Renewal_Ready_Admin {
 	 * Run a posted one-click action.
 	 */
 	public static function action() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in guard().
-		$do = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : '';
-		self::guard( 'renewal_ready_' . $do );
-		self::back( self::run_action( $do ) );
+		if ( ! current_user_can( self::CAP ) ) {
+			wp_die( esc_html__( 'Sorry, you can\'t do that.', 'facilo-renewal-ready' ), 403 );
+		}
+		if ( ! isset( $_POST['_rr_nonce'], $_POST['do'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['_rr_nonce'] ) ), 'renewal_ready_' . sanitize_key( wp_unslash( $_POST['do'] ) ) ) ) {
+			wp_nonce_ays( '' );
+		}
+		$do   = sanitize_key( wp_unslash( $_POST['do'] ) );
+		$type = isset( $_POST['type'] ) ? sanitize_key( wp_unslash( $_POST['type'] ) ) : '';
+		self::back( self::run_action( $do, $type ) );
 	}
 
 	/**
 	 * Do one action.
 	 *
 	 * @param string $action Action.
+	 * @param string $type   Notice type, for a single test email.
 	 * @return string Message key.
 	 */
-	public static function run_action( $action ) {
+	public static function run_action( $action, $type = '' ) {
 		switch ( $action ) {
 			case 'golive':
 				Renewal_Ready_Plugin::update( array( 'mode' => 'live' ) );
@@ -666,8 +660,6 @@ class Renewal_Ready_Admin {
 				return 'live';
 			case 'test':
 			case 'test_all':
-				// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in guard().
-				$type  = isset( $_POST['type'] ) ? sanitize_key( wp_unslash( $_POST['type'] ) ) : '';
 				$types = 'test' === $action && '' !== $type ? array( $type ) : array( 'reminder', 'additional', 'end' );
 				$ok    = true;
 				foreach ( $types as $t ) {
@@ -729,8 +721,11 @@ class Renewal_Ready_Admin {
 	 * Save settings.
 	 */
 	public static function save() {
-		self::guard( 'renewal_ready_save' );
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Checked in guard(); each value is cleaned in clean().
+		if ( ! current_user_can( self::CAP ) ) {
+			wp_die( esc_html__( 'Sorry, you can\'t do that.', 'facilo-renewal-ready' ), 403 );
+		}
+		check_admin_referer( 'renewal_ready_save', '_rr_nonce' );
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each value is cleaned in clean().
 		$in   = isset( $_POST['rr'] ) && is_array( $_POST['rr'] ) ? wp_unslash( $_POST['rr'] ) : array();
 		$was  = Renewal_Ready_Plugin::is_live();
 		$res  = self::clean( $in );

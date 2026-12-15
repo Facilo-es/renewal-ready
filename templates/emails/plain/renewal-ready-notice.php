@@ -33,6 +33,6 @@ if ( $additional_content ) {
 	echo esc_html( wp_strip_all_tags( wptexturize( $additional_content ) ) ) . "\n\n";
 }
 if ( $exit_url ) {
-	echo esc_html__( 'How to end your subscription:', 'renewal-ready' ) . ' ' . esc_url_raw( $exit_url ) . "\n\n";
+	echo esc_html__( 'How to end your subscription:', 'facilo-renewal-ready' ) . ' ' . esc_url_raw( $exit_url ) . "\n\n";
 }
 echo wp_kses_post( apply_filters( 'woocommerce_email_footer_text', get_option( 'woocommerce_email_footer_text' ) ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce email footer text.

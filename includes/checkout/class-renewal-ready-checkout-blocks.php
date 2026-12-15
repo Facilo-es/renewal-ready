@@ -87,7 +87,7 @@ class Renewal_Ready_Checkout_Blocks {
 	 */
 	public static function register_block() {
 		wp_register_script( 'renewal-ready-key-info-editor', Renewal_Ready_Plugin::asset( 'js/key-info-editor.js' ), array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-i18n' ), RENEWAL_READY_VERSION, true );
-		wp_set_script_translations( 'renewal-ready-key-info-editor', 'renewal-ready' );
+		wp_set_script_translations( 'renewal-ready-key-info-editor', 'facilo-renewal-ready' );
 		register_block_type( RENEWAL_READY_DIR . 'blocks/key-info' );
 	}
 
@@ -180,7 +180,7 @@ class Renewal_Ready_Checkout_Blocks {
 	public static function checkout_schema() {
 		return array(
 			'consent' => array(
-				'description' => __( 'Whether the customer ticked the subscription payment box.', 'renewal-ready' ),
+				'description' => __( 'Whether the customer ticked the subscription payment box.', 'facilo-renewal-ready' ),
 				'type'        => array( 'boolean', 'null' ),
 				'context'     => array( 'view', 'edit' ),
 			),

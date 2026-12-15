@@ -30,7 +30,7 @@ class Renewal_Ready_Source_WPS extends Renewal_Ready_Source_Base {
 	 * @return string
 	 */
 	public function label() {
-		return __( 'WP Swings Subscriptions for WooCommerce', 'renewal-ready' );
+		return __( 'WP Swings Subscriptions for WooCommerce', 'facilo-renewal-ready' );
 	}
 
 	/**
@@ -272,7 +272,7 @@ class Renewal_Ready_Source_WPS extends Renewal_Ready_Source_Base {
 	public function end( $id, $who = 'customer' ) {
 		$r = $this->get( $id );
 		if ( ! $r || 'active' !== $r['status'] ) {
-			return new WP_Error( 'rr_not_active', __( 'This subscription is not active.', 'renewal-ready' ) );
+			return new WP_Error( 'rr_not_active', __( 'This subscription is not active.', 'facilo-renewal-ready' ) );
 		}
 		$end = $r['next_payment_date'] ? $r['next_payment_date'] : Renewal_Ready_Plugin::today();
 		$this->meta_set( $id, '_rr_end_at', $end );

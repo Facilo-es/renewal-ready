@@ -1,4 +1,4 @@
-=== Renewal Ready – UK Subscription Rules for WooCommerce ===
+=== Facilo Renewal Ready for WooCommerce ===
 Contributors: facilo
 Tags: subscriptions, renewal reminder, cancel subscription, woocommerce subscriptions, uk
 Requires at least: 6.5

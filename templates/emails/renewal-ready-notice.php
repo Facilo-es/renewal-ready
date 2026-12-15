@@ -48,7 +48,7 @@ do_action( 'woocommerce_email_header', $email_heading, $email ); // phpcs:ignore
 <?php endif; ?>
 
 <?php if ( $exit_url ) : ?>
-	<p class="rr-foot"><?php esc_html_e( 'How to end your subscription:', 'renewal-ready' ); ?> <a href="<?php echo esc_url( $exit_url ); ?>"><?php echo esc_html( $exit_url ); ?></a></p>
+	<p class="rr-foot"><?php esc_html_e( 'How to end your subscription:', 'facilo-renewal-ready' ); ?> <a href="<?php echo esc_url( $exit_url ); ?>"><?php echo esc_html( $exit_url ); ?></a></p>
 <?php endif; ?>
 <?php
 do_action( 'woocommerce_email_footer', $email ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce email footer.

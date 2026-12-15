@@ -7,8 +7,8 @@
 	wp.blocks.registerBlockType( 'renewal-ready/key-info', {
 		edit: function () {
 			return el( 'div', be.useBlockProps( { className: 'rr-editor-note' } ),
-				el( 'strong', null, __( 'Subscription: key information', 'renewal-ready' ) ),
-				el( 'p', null, __( 'Renewal Ready shows the price, renewal dates, reminders and how to end the subscription here, with the payment tick, when the cart holds a subscription.', 'renewal-ready' ) )
+				el( 'strong', null, __( 'Subscription: key information', 'facilo-renewal-ready' ) ),
+				el( 'p', null, __( 'Renewal Ready shows the price, renewal dates, reminders and how to end the subscription here, with the payment tick, when the cart holds a subscription.', 'facilo-renewal-ready' ) )
 			);
 		},
 		save: function () {

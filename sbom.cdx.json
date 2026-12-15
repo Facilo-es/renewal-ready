@@ -18,9 +18,9 @@
   },
   "component": {
    "type": "application",
-   "name": "renewal-ready",
+   "name": "facilo-renewal-ready",
    "version": "1.0.0",
-   "description": "Renewal Ready, UK subscription rules for WooCommerce. No bundled third-party code, fonts or images.",
+   "description": "Facilo Renewal Ready for WooCommerce, UK subscription rules for WooCommerce. No bundled third-party code, fonts or images.",
    "licenses": [
     {
      "license": {

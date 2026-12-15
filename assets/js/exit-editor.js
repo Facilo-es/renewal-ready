@@ -7,8 +7,8 @@
 	wp.blocks.registerBlockType( 'renewal-ready/exit', {
 		edit: function () {
 			return el( 'div', be.useBlockProps( { className: 'rr-editor-note' } ),
-				el( 'strong', null, __( 'How to end your subscription', 'renewal-ready' ) ),
-				el( 'p', null, __( 'Renewal Ready shows the steps to end a subscription online, with your contact email.', 'renewal-ready' ) )
+				el( 'strong', null, __( 'How to end your subscription', 'facilo-renewal-ready' ) ),
+				el( 'p', null, __( 'Renewal Ready shows the steps to end a subscription online, with your contact email.', 'facilo-renewal-ready' ) )
 			);
 		},
 		save: function () {

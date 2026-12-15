@@ -19,6 +19,7 @@ class Renewal_Ready_Checkout_Classic {
 	 */
 	public static function init() {
 		add_action( 'woocommerce_review_order_before_submit', array( __CLASS__, 'render' ) );
+		add_action( 'woocommerce_checkout_process', array( __CLASS__, 'posted_tick' ) );
 		add_action( 'woocommerce_after_checkout_validation', array( __CLASS__, 'validate' ), 10, 2 );
 		add_action( 'woocommerce_checkout_create_order', array( __CLASS__, 'save' ), 10, 2 );
 		add_filter( 'woocommerce_order_button_text', array( __CLASS__, 'label' ), 20 );
@@ -46,8 +47,7 @@ class Renewal_Ready_Checkout_Classic {
 		}
 		$html = Renewal_Ready_Checkout::box_html( $list );
 		if ( Renewal_Ready_Checkout::tick_on() ) {
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce checks the checkout nonce; this only keeps the tick after a refresh.
-			$checked = ! empty( $_POST['post_data'] ) && false !== strpos( sanitize_text_field( wp_unslash( $_POST['post_data'] ) ), self::FIELD . '=1' );
+			$checked = self::refreshed_tick();
 			$html   .= '<label class="rr-tick" for="rr-consent"><input type="checkbox" name="' . esc_attr( self::FIELD ) . '" id="rr-consent" value="1"' . ( $checked ? ' checked="checked"' : '' ) . '><span>' . esc_html( Renewal_Ready_Checkout::tick_text( $list ) ) . '</span></label>';
 			$html   .= '<p class="rr-err" id="rr-consent-err" role="alert" hidden>' . esc_html( self::error_text() ) . '</p>';
 		}
@@ -60,7 +60,7 @@ class Renewal_Ready_Checkout_Classic {
 	 * @return string
 	 */
 	public static function error_text() {
-		return __( 'Please tick the box to confirm you understand this is a paid subscription.', 'renewal-ready' );
+		return __( 'Please tick the box to confirm you understand this is a paid subscription.', 'facilo-renewal-ready' );
 	}
 
 	/**
@@ -73,8 +73,7 @@ class Renewal_Ready_Checkout_Classic {
 		if ( ! Renewal_Ready_Checkout::tick_on() || ! Renewal_Ready_Checkout::cart_terms() ) {
 			return;
 		}
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce verified the checkout nonce before this hook.
-		if ( empty( $_POST[ self::FIELD ] ) ) {
+		if ( ! self::posted_tick() ) {
 			$errors->add( 'renewal_ready_consent', self::error_text(), array( 'id' => 'rr-consent' ) );
 		}
 	}
@@ -88,8 +87,39 @@ class Renewal_Ready_Checkout_Classic {
 	public static function save( $order, $data ) {
 		unset( $data );
 		$list = Renewal_Ready_Checkout::cart_terms();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce verified the checkout nonce before this hook.
-		Renewal_Ready_Checkout::record( $order, $list, ! empty( $_POST[ self::FIELD ] ), 'classic' );
+		Renewal_Ready_Checkout::record( $order, $list, self::posted_tick(), 'classic' );
+	}
+
+	/**
+	 * Whether the placed order has the tick, under WooCommerce's checkout nonce (the same fields WooCommerce reads).
+	 * Read once, before WooCommerce may log in a new customer, as the nonce belongs to the visitor who loaded the page.
+	 *
+	 * @return bool
+	 */
+	public static function posted_tick() {
+		static $ticked = null;
+		if ( null !== $ticked ) {
+			return $ticked;
+		}
+		$field = isset( $_POST['woocommerce-process-checkout-nonce'] ) ? 'woocommerce-process-checkout-nonce' : '_wpnonce';
+		if ( ! isset( $_POST[ $field ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ $field ] ) ), 'woocommerce-process_checkout' ) ) {
+			$ticked = false;
+			return $ticked;
+		}
+		$ticked = ! empty( $_POST[ self::FIELD ] );
+		return $ticked;
+	}
+
+	/**
+	 * Whether the tick was on before an order-review refresh, under WooCommerce's refresh nonce.
+	 *
+	 * @return bool
+	 */
+	private static function refreshed_tick() {
+		if ( ! isset( $_POST['security'], $_POST['post_data'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['security'] ) ), 'update-order-review' ) ) {
+			return false;
+		}
+		return false !== strpos( sanitize_text_field( wp_unslash( $_POST['post_data'] ) ), self::FIELD . '=1' );
 	}
 
 	/**

@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:          Renewal Ready – UK Subscription Rules for WooCommerce
+ * Plugin Name:          Facilo Renewal Ready for WooCommerce
  * Plugin URI:           https://renewalready.facilo.es
  * Description:          Renewal reminders, a clear subscription checkout and cancelling online, for the UK's January 2027 subscription rules. Works with the subscription plugin you already use.
  * Version:              1.0.0
@@ -11,7 +11,7 @@
  * Author URI:           https://facilo.es
  * License:              GPLv2 or later
  * License URI:          https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:          renewal-ready
+ * Text Domain:          facilo-renewal-ready
  * Domain Path:          /languages
  * WC requires at least: 8.9
  * WC tested up to:      11.2

@@ -6,7 +6,7 @@
 	"title": "How to end your subscription",
 	"category": "woocommerce",
 	"description": "Plain steps to end a subscription online, with your contact email for anyone who can't log in.",
-	"textdomain": "renewal-ready",
+	"textdomain": "facilo-renewal-ready",
 	"supports": { "html": false, "multiple": false },
 	"editorScript": "renewal-ready-exit-editor",
 	"style": "renewal-ready-account"

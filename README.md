@@ -1,4 +1,4 @@
-# Renewal Ready – UK Subscription Rules for WooCommerce
+# Facilo Renewal Ready for WooCommerce
 
 **More info:** https://facilo.es/proyectos/renewal-ready/
 
@@ -10,7 +10,7 @@
 
 It isn't a subscription plugin on its own (it works on top of yours), it never charges or refunds anyone by itself, and it isn't legal advice.
 
-**[Download renewal-ready.zip](https://github.com/Facilo-es/renewal-ready/releases/latest/download/renewal-ready.zip)** (latest version) · [renewalready.facilo.es](https://renewalready.facilo.es)
+**[Download facilo-renewal-ready.zip](https://github.com/Facilo-es/renewal-ready/releases/latest/download/facilo-renewal-ready.zip)** (latest version) · [renewalready.facilo.es](https://renewalready.facilo.es)
 
 ## What your customers see
 
@@ -42,11 +42,11 @@ Free, with no trial and nothing locked. It makes no requests to outside servers:
 
 ## Download and install
 
-1. Download **[renewal-ready.zip](https://github.com/Facilo-es/renewal-ready/releases/latest/download/renewal-ready.zip)** (latest version).
+1. Download **[facilo-renewal-ready.zip](https://github.com/Facilo-es/renewal-ready/releases/latest/download/facilo-renewal-ready.zip)** (latest version).
 2. In WordPress, go to **Plugins → Add New → Upload Plugin**, choose the zip and activate it. You need WooCommerce and one of the subscription plugins above.
 3. Open **WooCommerce → Renewal Ready**, work through the readiness check, send yourself a test, then switch from Preview to Live.
 
-**Updates:** for now, new versions come out as a [GitHub release](https://github.com/Facilo-es/renewal-ready/releases): download the new zip and upload it the same way, and WordPress offers to replace the version you have. Once Renewal Ready is listed on wordpress.org, updates will come through your WordPress dashboard like any other plugin.
+**Updates:** for now, new versions come out as a [GitHub release](https://github.com/Facilo-es/renewal-ready/releases): download the new zip and upload it the same way, and WordPress offers to replace the version you have. If you installed 1.0.0 from here, its folder was called `renewal-ready`; the new one is `facilo-renewal-ready`. Deactivate the old one, activate the new one and delete the old one: your settings and records stay as they are. Once Renewal Ready is listed on wordpress.org, updates will come through your WordPress dashboard like any other plugin.
 
 ## Questions
 

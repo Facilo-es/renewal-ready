@@ -301,13 +301,13 @@ final class Renewal_Ready_Plugin {
 		if ( 1 === $interval ) {
 			switch ( $period ) {
 				case 'day':
-					return __( 'day', 'renewal-ready' );
+					return __( 'day', 'facilo-renewal-ready' );
 				case 'week':
-					return __( 'week', 'renewal-ready' );
+					return __( 'week', 'facilo-renewal-ready' );
 				case 'year':
-					return __( 'year', 'renewal-ready' );
+					return __( 'year', 'facilo-renewal-ready' );
 				default:
-					return __( 'month', 'renewal-ready' );
+					return __( 'month', 'facilo-renewal-ready' );
 			}
 		}
 		return self::length( $interval, $period );
@@ -325,16 +325,16 @@ final class Renewal_Ready_Plugin {
 		switch ( $unit ) {
 			case 'day':
 				/* translators: %d: number of days. */
-				return sprintf( _n( '%d day', '%d days', $n, 'renewal-ready' ), $n );
+				return sprintf( _n( '%d day', '%d days', $n, 'facilo-renewal-ready' ), $n );
 			case 'week':
 				/* translators: %d: number of weeks. */
-				return sprintf( _n( '%d week', '%d weeks', $n, 'renewal-ready' ), $n );
+				return sprintf( _n( '%d week', '%d weeks', $n, 'facilo-renewal-ready' ), $n );
 			case 'year':
 				/* translators: %d: number of years. */
-				return sprintf( _n( '%d year', '%d years', $n, 'renewal-ready' ), $n );
+				return sprintf( _n( '%d year', '%d years', $n, 'facilo-renewal-ready' ), $n );
 			default:
 				/* translators: %d: number of months. */
-				return sprintf( _n( '%d month', '%d months', $n, 'renewal-ready' ), $n );
+				return sprintf( _n( '%d month', '%d months', $n, 'facilo-renewal-ready' ), $n );
 		}
 	}
 
