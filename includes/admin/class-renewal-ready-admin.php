@@ -66,7 +66,7 @@ class Renewal_Ready_Admin {
 	 * @param WP_Admin_Bar $bar Bar.
 	 */
 	public static function admin_bar( $bar ) {
-		if ( Renewal_Ready_Plugin::is_live() || ! is_admin() || ! current_user_can( self::CAP ) ) {
+		if ( Renewal_Ready_Plugin::is_live() || ! self::ours() || ! current_user_can( self::CAP ) ) {
 			return;
 		}
 		$bar->add_node(

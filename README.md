@@ -51,7 +51,7 @@ Free, with no trial and nothing locked. It makes no requests to outside servers:
 ## Questions
 
 **Which law is this for?**
-The UK's subscription rules in the Digital Markets, Competition and Consumers Act 2024, which apply from 1 January 2027, with the details in the draft Consumer Subscription Contracts Regulations 2026 and the government's guidance. Renewal Ready is made by Facilo, a small studio in Spain.
+The UK's subscription rules in the Digital Markets, Competition and Consumers Act 2024, which apply from 1 January 2027, with the details in the Consumer Subscription Contracts (Cancellation and Information) Regulations 2026 and the government's guidance. Renewal Ready is made by Facilo, a small studio in Spain.
 
 **What does "beta" support for WooCommerce Subscriptions mean?**
 Renewal Ready works with WooCommerce Subscriptions only through the public functions and hooks it shares with its open-source core library, and we test it against that core, not against the paid plugin itself. The settings page labels it "beta". WP Swings and YITH (free) are fully supported and tested.
@@ -78,7 +78,7 @@ Pro is a separate paid plugin that works on top of this free one. Its code isn't
 
 ## Important
 
-Renewal Ready is a tool, not legal advice. It's built from the Digital Markets, Competition and Consumers Act 2024, the draft Consumer Subscription Contracts Regulations 2026 and the government's guidance, and you decide how your shop uses it. WooCommerce, WooCommerce Subscriptions, YITH and WP Swings are trademarks of their owners, and Renewal Ready has no connection with them.
+Renewal Ready is a tool, not legal advice. It's built from the Digital Markets, Competition and Consumers Act 2024, the Consumer Subscription Contracts (Cancellation and Information) Regulations 2026 and the government's guidance, and you decide how your shop uses it. WooCommerce, WooCommerce Subscriptions, YITH and WP Swings are trademarks of their owners, and Renewal Ready has no connection with them.
 
 ## Who makes it
 

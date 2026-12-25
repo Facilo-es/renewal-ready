@@ -62,7 +62,7 @@ Renewal Ready Pro sends the renewal cooling-off notice, works out the refund for
 * YITH WooCommerce Subscription (free version)
 * WooCommerce Subscriptions (beta, built on its public functions and hooks)
 
-Renewal Ready is a tool, not legal advice. It's built from the Act, the draft Consumer Subscription Contracts Regulations 2026 and the government's guidance, and you decide how your shop uses it.
+Renewal Ready is a tool, not legal advice. It's built from the Act, the Consumer Subscription Contracts (Cancellation and Information) Regulations 2026 and the government's guidance, and you decide how your shop uses it.
 
 = Your data =
 
