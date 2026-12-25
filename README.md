@@ -35,10 +35,13 @@ It isn't a subscription plugin on its own (it works on top of yours), it never c
 
 - **Fewer surprise renewals and chargebacks:** a reminder before each renewal on the schedule the rules set, with the price, the payment date and the date to end it by first.
 - **More orders placed with confidence:** a key information box and a clear "I agree to pay" tick at checkout, saved on the order.
+- **A dated note of each notice:** Free writes a note on the subscription or its order: which notice, the payment date, the amount and the address it went to, or that sending failed.
 - **Goodwill when customers leave:** ending online takes two clicks, with a written confirmation every time.
 - **Know where you stand:** a readiness check with a one-line fix for every item, and a test of every notice to your own inbox.
 
 Free, with no trial and nothing locked. It makes no requests to outside servers: your data stays in your shop.
+
+**Cooling-off notices:** if you offer free trials, intro prices or yearly plans, the rules also ask for a cooling-off notice when the full price starts or the plan renews. The free plugin doesn't send it: you send it yourself. Pro sends it for you.
 
 ## Download and install
 
@@ -63,14 +66,14 @@ It starts in Preview mode: reminders and confirmations are written to each subsc
 There's no public demo shop. The screenshots above show the checkout box and "I agree to pay" tick, the reminder email and the "End subscription" page. On your own shop, the readiness check sends every notice to your inbox, and Preview mode lets you try everything without emailing customers.
 
 **Is there a refund on Pro?**
-Yes, within 14 days of buying, if Pro doesn't work on your shop and we can't fix it. Email support@facilo.es.
+Yes, within 14 days of buying, if a defect makes Pro's main functions unusable and we can't fix it with you: you get a full refund or a working replacement. Conflicts with other software and missing features aren't covered, and renewal payments generally aren't refunded. Pro renews yearly until you cancel. Email support@facilo.es.
 
 ## Renewal Ready Pro: proof when you need it, refunds worked out for you
 
 Pro is a separate paid plugin that works on top of this free one. Its code isn't in this repository.
 
 - An evidence log with a copy of every email, a printable evidence pack per subscription and CSV export.
-- Renewal cooling-off notices, with the refund worked out by product type and a one-click approval queue.
+- Renewal cooling-off notices sent for you, with the refund worked out by product type and a one-click approval queue.
 - A one-click "End my subscription" link that works without logging in.
 - Editable email templates with live preview, a late-notice guard and a 60-day calendar.
 
