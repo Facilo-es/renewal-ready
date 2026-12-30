@@ -14,7 +14,15 @@ Keep subscribers' trust and get ready for the UK's January 2027 subscription rul
 
 From 1 January 2027, UK shops that sell subscriptions must remind customers before renewals, let them cancel online easily and confirm it in writing. If a buyer doesn't clearly agree to pay at checkout, they may not have to pay at all. Renewal Ready adds all of this to the subscription plugin you already use, in minutes, so you keep sales and customers' trust.
 
-It works with WP Swings Subscriptions for WooCommerce, YITH WooCommerce Subscription (free) and, in beta, WooCommerce Subscriptions. Everything below is free, with no trial and nothing locked.
+It works with WP Swings Subscriptions for WooCommerce, YITH WooCommerce Subscription (free) and, in beta, WooCommerce Subscriptions. Everything below is free, with no trial and nothing locked, except the two parts marked (Pro).
+
+**Who it's for:** WooCommerce shops that sell subscriptions to UK customers and already use one of those plugins.
+
+**How you use it:** 1) install and activate it, 2) work through the readiness check and send yourself a test of each email, 3) switch from Preview to Live.
+
+**What it doesn't do:** it isn't a subscription plugin on its own, it isn't legal advice, and the free version doesn't send the cooling-off notice. If you offer free trials, intro prices or yearly plans, you send that notice yourself, or Pro sends it for you.
+
+More info: [renewalready.facilo.es](https://renewalready.facilo.es/)
 
 = Renewal reminders on the right schedule =
 
@@ -50,11 +58,11 @@ An easy, honest exit keeps customers' goodwill, and many come back.
 
 = Proof when you need it (Pro) =
 
-The shop has to show that each notice was sent. Renewal Ready Pro, a separate paid add-on, keeps an evidence log with a copy of every email, a printable evidence pack per subscription and a CSV export, plus editable email templates with a live preview.
+The free plugin already writes a dated note on the subscription or its order for each notice: which one, the payment date, the amount and the address it went to, or that sending failed. Renewal Ready Pro, a separate paid add-on, goes further: it keeps an evidence log with a copy of every email, a printable evidence pack per subscription and a CSV export, plus editable email templates with a live preview.
 
 = Cooling-off refunds worked out for you (Pro) =
 
-Renewal Ready Pro sends the renewal cooling-off notice, works out the refund for the renewal cooling-off period by product type (service, digital content, goods, perishable), puts it in a queue for you to approve in one click, and adds an "End my subscription" link that works without logging in. It also flags late notices and shows the next 60 days on a calendar. Pro costs £29 a year for one shop or £89 for unlimited shops.
+When a free trial or intro price turns into the full price, or a yearly plan renews, the rules also ask for a cooling-off notice. With the free plugin you send it yourself. Renewal Ready Pro sends it for you, works out the refund for the renewal cooling-off period by product type (service, digital content, goods, perishable), puts it in a queue for you to approve in one click, and adds an "End my subscription" link that works without logging in. It also flags late notices and shows the next 60 days on a calendar. Pro costs £29 a year for one shop or £89 for unlimited shops.
 
 = Works with =
 
@@ -99,7 +107,7 @@ The free plugin never charges or refunds anything: it only ends subscriptions at
 
 = What's in Pro? =
 
-Renewal cooling-off notices, the refund calculator and refund queue, an express consent tick for services, one-click cancel without logging in, the evidence log and evidence pack with copies of every email, CSV export, editable templates with live preview, the late-notice guard, per-product settings and the 60-day calendar. Pro is a separate plugin that needs this one.
+Renewal cooling-off notices sent for you (with the free plugin you send them yourself), the refund calculator and refund queue, an express consent tick for services, one-click cancel without logging in, the evidence log and evidence pack with copies of every email, CSV export, editable templates with live preview, the late-notice guard, per-product settings and the 60-day calendar. Pro is a separate plugin that needs this one.
 
 = How long is a release supported? =
 
